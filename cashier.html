@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>كاشير واستاف Flower Café</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: "Alexandria", sans-serif;
+            background: linear-gradient(175deg, #1f0c14 0%, #341321 52%, #260e18 100%);
+            color: #fdf5f8;
+            min-height: 100dvh;
+        }
+        .girly-deep-card {
+            background: linear-gradient(155deg, rgba(58, 22, 37, 0.88) 0%, rgba(36, 13, 23, 0.94) 100%);
+            border: 1px solid rgba(230, 138, 166, 0.32);
+            box-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.52);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes pulseAlert {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(230, 138, 166, 0.35); }
+            50% { box-shadow: 0 0 0 8px rgba(230, 138, 166, 0); }
+        }
+        .alert-pulse { animation: pulseAlert 2s infinite; }
+    </style>
+</head>
+<body class="p-4 pb-14">
+
+    <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] w-[380px] px-4 py-3 rounded-2xl bg-[#3a1525] text-[#fdf5f8] text-xs font-semibold shadow-2xl border border-[#e68aa6]/55 flex items-center justify-between gap-2.5">
+        <span id="toastMessage">تم الإرسال بنجاح</span>
+        <span class="text-[#e5be7b] text-sm">✦</span>
+    </div>
+
+    <div id="staffPinModal" class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+        <div class="w-full max-w-[340px] girly-deep-card rounded-[28px] p-5 text-center">
+            <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-[#471b2d] border border-[#e68aa6]/35 text-xl flex items-center justify-center">🔐</div>
+            <h3 class="text-sm font-extrabold text-[#fdf5f8] mb-1">دخول الكاشير والاستاف</h3>
+            <p class="text-[11px] text-[#e5b8c8] mb-3">أدخل الرقم السري للمتابعة</p>
+            <input type="password" id="staffPinInput" inputmode="numeric" maxlength="6" placeholder="••••"
+                onkeydown="if(event.key==='Enter') verifyStaffPin()"
+                class="w-full text-center tracking-[0.5em] text-lg font-extrabold py-2.5 px-3 rounded-xl border border-[#e68aa6]/45 bg-[#1d0a12] text-[#fdf5f8] mb-2 focus:outline-none" />
+            <p id="pinErrorMsg" class="hidden text-[11px] text-rose-300 font-bold mb-2">الرقم السري غير صحيح ❌</p>
+            <button type="button" onclick="verifyStaffPin()"
+                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#e5be7b] to-[#c49549] text-[#220c16] text-xs font-extrabold">
+                دخول
+            </button>
+        </div>
+    </div>
+
+    <main id="staffView" class="hidden w-full max-w-[600px] mx-auto space-y-4">
+        <div class="girly-deep-card rounded-[26px] p-4 flex items-center justify-between gap-2">
+            <div>
+                <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#569e82] animate-ping"></span>
+                    <h1 class="text-sm font-extrabold text-[#fdf5f8]">لوحة الكاشير والاستاف — Flower Café</h1>
+                </div>
+                <p class="text-[10px] text-[#e5b8c8] mt-0.5">متابعة المنيو والويتر والأغاني والآراء والشيكات وإدارة الأصناف 🔔</p>
+            </div>
+            <button type="button" onclick="playDingSound()" title="اختبار صوت التنبيه"
+                class="px-3 py-2 rounded-xl bg-[#471b2d] border border-[#e68aa6]/35 text-[#fdf5f8] text-xs font-bold shrink-0 active:scale-95">
+                🔊 صوت
+            </button>
+        </div>
+
+        <section class="girly-deep-card rounded-[26px] p-4 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button type="button" id="tabBtn_MENU" onclick="switchAlertCategory('MENU')"
+                    class="relative py-2.5 px-2 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#e68aa6] text-[#220c16]">
+                    <span>☕ المنيو</span>
+                    <span id="badge_MENU" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#220c16] text-[#e5be7b]">0</span>
+                </button>
+
+                <button type="button" id="tabBtn_WAITER" onclick="switchAlertCategory('WAITER')"
+                    class="relative py-2.5 px-2 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#381524] text-[#f4c4d2] border border-[#e68aa6]/30">
+                    <span>🔔 الويتر</span>
+                    <span id="badge_WAITER" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#e5be7b] text-[#220c16]">0</span>
+                </button>
+
+                <button type="button" id="tabBtn_SONG" onclick="switchAlertCategory('SONG')"
+                    class="relative py-2.5 px-2 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#381524] text-[#f4c4d2] border border-[#e68aa6]/30">
+                    <span>🎵 الأغاني</span>
+                    <span id="badge_SONG" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#e5be7b] text-[#220c16]">0</span>
+                </button>
+
+                <button type="button" id="tabBtn_FEEDBACK" onclick="switchAlertCategory('FEEDBACK')"
+                    class="relative py-2.5 px-2 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#381524] text-[#f4c4d2] border border-[#e68aa6]/30">
+                    <span>💬 الآراء</span>
+                    <span id="badge_FEEDBACK" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#e5be7b] text-[#220c16]">0</span>
+                </button>
+            </div>
+
+            <div id="staffCategoryList" class="space-y-2.5">
+                <div class="py-5 text-center text-xs text-[#e5b8c8]/80">لا توجد طلبات حالياً 🌸</div>
+            </div>
+        </section>
+
+        <section class="girly-deep-card rounded-[26px] p-4">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-xs font-extrabold text-[#fdf5f8]">🧾 الطاولات المفتوحة وتحصيل الشيك</h2>
+                <span id="openTablesCount" class="text-[10px] font-bold text-[#e5be7b]">0 مكان مفتوح</span>
+            </div>
+            <div id="staffOpenTablesList" class="space-y-3">
+                <div class="py-5 text-center text-xs text-[#e5b8c8]/80">جميع الطاولات والبار مغلقة ومتاحة حالياً ✨</div>
+            </div>
+        </section>
+
+        <section class="girly-deep-card rounded-[26px] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e68aa6]/20 pb-3">
+                <div>
+                    <h2 class="text-xs font-extrabold text-[#fdf5f8]">📋 سجل اليوم والحسابات</h2>
+                    <p id="dailySummaryText" class="text-[10px] text-[#e5b8c8] mt-0.5">الإجمالي: 0 EGP • 0 عملية</p>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <label for="logDatePicker" class="text-[10px] text-[#f4c4d2] font-bold">📅 يوم:</label>
+                    <input type="date" id="logDatePicker" onchange="handleDatePickerChange()"
+                        class="px-2 py-1 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-[11px] text-[#fdf5f8] font-mono focus:outline-none" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="openExpenseModal()"
+                    class="py-2.5 px-3 rounded-xl bg-[#471b2d] hover:bg-[#592339] border border-[#e68aa6]/40 text-[#fdf5f8] text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95">
+                    <span>💸 إضافة مصروف</span>
+                </button>
+
+                <button type="button" onclick="openSettlementModal()"
+                    class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#e5be7b] to-[#c49549] text-[#220c16] text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95">
+                    <span>🧮 تصفية الحساب</span>
+                </button>
+            </div>
+
+            <div id="todayConfirmedOrdersList" class="space-y-2.5 max-h-[320px] overflow-y-auto no-scrollbar">
+                <div class="py-5 text-center text-xs text-[#e5b8c8]/80">لا توجد قيود مسجلة لهذا اليوم 🌸</div>
+            </div>
+        </section>
+
+        <section class="girly-deep-card rounded-[26px] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#e68aa6]/20 pb-3">
+                <div>
+                    <h2 class="text-xs font-extrabold text-[#fdf5f8]">🍽️ إدارة المنيو والأصناف والصور</h2>
+                    <p class="text-[10px] text-[#e5b8c8] mt-0.5">إضافة أو حذف أو تعديل سعر أو صورة أي صنف/مشروب فوراً</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="openMenuItemEditor(null)"
+                        class="py-2 px-3 rounded-xl bg-gradient-to-r from-[#d96b8d] to-[#993252] text-white text-[11px] font-extrabold active:scale-95">
+                        + إضافة صنف
+                    </button>
+                    <button type="button" onclick="resetMenuToDefault()"
+                        class="py-2 px-2.5 rounded-xl bg-[#381524] border border-[#e68aa6]/30 text-[#f4c4d2] text-[10px] font-bold active:scale-95">
+                        استعادة الافتراضي
+                    </button>
+                </div>
+            </div>
+
+            <div id="menuAdminCategoryTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <input type="text" id="menuAdminSearchInput" oninput="renderMenuAdminList()"
+                placeholder="ابحث عن صنف أو مشروب بالاسم..."
+                class="w-full py-2 px-3 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/30 text-xs text-[#fdf5f8] placeholder-[#b98c9d] focus:outline-none" />
+
+            <div id="menuAdminItemsList" class="space-y-2 max-h-[360px] overflow-y-auto no-scrollbar"></div>
+        </section>
+    </main>
+
+    <div id="menuItemEditorModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4">
+        <div class="w-full max-w-[380px] girly-deep-card rounded-[28px] p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-[#e68aa6]/20 pb-2">
+                <h3 id="menuEditorTitle" class="text-sm font-extrabold text-[#fdf5f8]">إضافة صنف جديد</h3>
+                <button type="button" onclick="closeMenuItemEditor()"
+                    class="w-8 h-8 rounded-full bg-[#471b2d] text-[#fdf5f8] font-bold flex items-center justify-center">✕</button>
+            </div>
+
+            <div class="space-y-2 text-xs">
+                <div>
+                    <label class="block text-[10px] font-bold text-[#f4c4d2] mb-1">القسم</label>
+                    <select id="editorCategorySelect"
+                        class="w-full p-2.5 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-xs text-[#fdf5f8] focus:outline-none"></select>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold text-[#f4c4d2] mb-1">اسم الصنف / المشروب</label>
+                    <input type="text" id="editorItemNameInput" placeholder="مثال: آيس ماتشا لاتيه"
+                        class="w-full p-2.5 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-xs text-[#fdf5f8] focus:outline-none" />
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold text-[#f4c4d2] mb-1">السعر (EGP)</label>
+                    <input type="number" id="editorItemPriceInput" min="0" step="any" placeholder="85"
+                        class="w-full p-2.5 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-xs text-[#fdf5f8] font-mono focus:outline-none" />
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold text-[#f4c4d2] mb-1">رابط الصورة أو اسم ملف الصورة (اختياري)</label>
+                    <input type="text" id="editorItemImageInput" placeholder="مثال: matcha.jpg أو https://..."
+                        class="w-full p-2.5 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-xs text-[#fdf5f8] focus:outline-none" />
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold text-[#f4c4d2] mb-1">المكونات (اختياري)</label>
+                    <textarea id="editorItemIngredientsInput" rows="2" placeholder="اكتب مكونات الصنف..."
+                        class="w-full p-2.5 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-xs text-[#fdf5f8] focus:outline-none resize-none"></textarea>
+                </div>
+            </div>
+
+            <p id="editorErrorMsg" class="hidden text-[11px] text-rose-300 font-bold">اكتب اسم الصنف وسعر صحيح</p>
+
+            <button type="button" onclick="saveMenuItemFromEditor()"
+                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#e5be7b] to-[#c49549] text-[#220c16] text-xs font-extrabold">
+                حفظ التعديل ونشره للمنيو ✓
+            </button>
+        </div>
+    </div>
+
+    <div id="expenseModal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+        <div class="w-full max-w-[360px] girly-deep-card rounded-[28px] p-5 space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-[#fdf5f8]">💸 إضافة مصروف مشتريات</h3>
+                <button type="button" onclick="closeExpenseModal()"
+                    class="w-8 h-8 rounded-full bg-[#471b2d] text-[#fdf5f8] font-bold flex items-center justify-center">✕</button>
+            </div>
+            <input type="text" id="expenseTitleInput" placeholder="اسم الحاجة اللي اشتريتها (مثال: لبن، أكواب...)"
+                class="w-full p-2.5 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-xs text-[#fdf5f8] focus:outline-none" />
+            <input type="number" id="expenseAmountInput" min="1" step="any" placeholder="المبلغ (EGP)"
+                class="w-full p-2.5 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-xs text-[#fdf5f8] font-mono focus:outline-none" />
+            <p id="expenseErrorMsg" class="hidden text-[11px] text-rose-300 font-bold">اكتب اسم المصروف ومبلغ صحيح</p>
+            <button type="button" onclick="saveExpenseRecord()"
+                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#d96b8d] to-[#993252] text-white text-xs font-extrabold">
+                حفظ في السجل ✓
+            </button>
+        </div>
+    </div>
+
+    <div id="settlementModal" class="fixed inset-0 z-50 hidden bg-black/70 flex items-center justify-center p-4">
+        <div class="w-full max-w-[380px] girly-deep-card rounded-[28px] p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-[#e68aa6]/20 pb-2.5">
+                <div>
+                    <h3 class="text-sm font-extrabold text-[#fdf5f8]">🧮 تصفية الحساب</h3>
+                    <p id="settlementDateLabel" class="text-[10px] text-[#e5b8c8] font-mono"></p>
+                </div>
+                <button type="button" onclick="closeSettlementModal()"
+                    class="w-8 h-8 rounded-full bg-[#471b2d] text-[#fdf5f8] font-bold flex items-center justify-center">✕</button>
+            </div>
+
+            <div class="space-y-2 text-xs">
+                <div class="flex items-center justify-between p-3 rounded-xl bg-[#220c16]/85 border border-[#e68aa6]/25">
+                    <span class="font-bold text-[#fdf5f8]">الإجمالي (كاش + فودافون كاش)</span>
+                    <span id="settleGrossTotal" class="font-extrabold text-[#e5be7b] font-mono" dir="ltr">0 EGP</span>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-xl bg-[#220c16]/85 border border-[#e68aa6]/25">
+                    <span class="font-bold text-[#f4c4d2]">المحول كاش (فودافون كاش)</span>
+                    <span id="settleVodafoneTotal" class="font-extrabold text-amber-300 font-mono" dir="ltr">0 EGP</span>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-xl bg-[#220c16]/85 border border-[#e68aa6]/25">
+                    <span class="font-bold text-rose-200">المصروف الفعلي</span>
+                    <span id="settleExpensesTotal" class="font-extrabold text-rose-300 font-mono" dir="ltr">0 EGP</span>
+                </div>
+
+                <div class="flex items-center justify-between p-3 rounded-xl bg-[#2e1424]/90 border border-[#e68aa6]/40">
+                    <span class="font-extrabold text-[#f4c4d2]">الدخل الكلي <span class="text-[10px] text-[#e5b8c8]">(الإجمالي - المصروف الفعلي)</span></span>
+                    <span id="settleTotalIncome" class="text-sm font-extrabold text-[#e5be7b] font-mono" dir="ltr">0 EGP</span>
+                </div>
+
+                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#1a3329]/90 border border-[#569e82]/50">
+                    <span class="font-extrabold text-[#fdf5f8]">الإجمالي بعد الخصم <span class="text-[10px] text-[#b3e8d2]">(الإجمالي - (المحول + المصروف))</span></span>
+                    <span id="settleNetCash" class="text-base font-extrabold text-[#b3e8d2] font-mono" dir="ltr">0 EGP</span>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeSettlementModal()"
+                class="w-full py-2.5 rounded-xl bg-[#471b2d] text-[#fdf5f8] text-xs font-bold">
+                إغلاق
+            </button>
+        </div>
+    </div>
+
+    <script type="module">
+        window.__firebase_config = JSON.stringify({
+            apiKey: "AIzaSyDojcsWIWXZmrmttmOv1EAmvkVk_Uw0LOg",
+            authDomain: "flower-cafe-4c64a.firebaseapp.com",
+            projectId: "flower-cafe-4c64a",
+            storageBucket: "flower-cafe-4c64a.firebasestorage.app",
+            messagingSenderId: "538805587915",
+            appId: "1:538805587915:web:03500d349030a916aab04e",
+            measurementId: "G-9H9V81W63N"
+        });
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const STAFF_PIN = "0011";
+        const TABLE_LOCATIONS = ["1", "2", "3", "4", "5", "bar"];
+        const SOUND_CANDIDATES = [
+            "Bell Sound.mp3",
+            "Bell Sound.wav",
+            "Bell Sound.ogg",
+            "Bell Sound.m4a",
+            "notification.mp3"
+        ];
+
+        const LOCAL_DB_KEYS = {
+            tables: "flower_cafe_db_tables_v1",
+            alerts: "flower_cafe_db_alerts_v1",
+            dailyOrders: "flower_cafe_daily_confirmed_orders_v1",
+            pickupCalls: "flower_cafe_pickup_calls_v1"
+        };
+        const LOCAL_MENU_KEY = "flower_cafe_live_menu_v1";
+
+        const DEFAULT_MENU_DATA = [
+            {
+                id: "hot_drinks",
+                title: "☕ المشروبات الساخنة",
+                items: [
+                    { id: "hd1", name: "شاي", price: 32, image: "", ingredients: "أوراق شاي أسود فاخرة مع ماء ساخن." },
+                    { id: "hd2", name: "شاي باللبن", price: 48, image: "", ingredients: "شاي أسود غني مع حليب ساخن كريمي." },
+                    { id: "hd3", name: "كركديه", price: 32, image: "", ingredients: "أزهار كركديه طبيعية منقوعة بعناية." },
+                    { id: "hd4", name: "ينسون", price: 32, image: "", ingredients: "حبات ينسون طبيعية دافئة ومهدئة." },
+                    { id: "hd5", name: "أعشاب", price: 53, image: "", ingredients: "توليفة أعشاب طبيعية عطرية دافئة." },
+                    { id: "hd6", name: "سحلب مكسرات", price: 75, image: "", ingredients: "سحلب كريمي مع حليب ومكسرات مشكلة وجوز هند." },
+                    { id: "hd7", name: "قهوة تركي", price: 40, image: "", ingredients: "بن مطحون طازج محضّر على نار هادئة." },
+                    { id: "hd8", name: "قهوة فرنساوي", price: 55, image: "", ingredients: "بن مع حليب ونكهة فرنسية ناعمة." },
+                    { id: "hd9", name: "قهوة نوتيلا", price: 70, image: "", ingredients: "قهوة غنية ممزوجة بكريمة نوتيلا الشوكولاتة والبندق." },
+                    { id: "hd10", name: "إسبريسو سنجل", price: 55, image: "", ingredients: "شوت إسبريسو مركز بطبقة كريما غنية." },
+                    { id: "hd11", name: "إسبريسو دابل", price: 65, image: "", ingredients: "دابل شوت إسبريسو بطعم قهوة قوي ومتوازن." },
+                    { id: "hd12", name: "نسكافيه بلاك", price: 45, image: "", ingredients: "قهوة سريعة الذوبان سوداء بنكهة كلاسيكية." },
+                    { id: "hd13", name: "نسكافيه", price: 65, image: "", ingredients: "نسكافيه مع حليب ساخن ورغوة خفيفة." },
+                    { id: "hd14", name: "مياه", price: 10, image: "", ingredients: "زجاجة مياه معدنية نقية." },
+                    { id: "hc1", name: "هوت أمريكانو", price: 75, image: "", ingredients: "إسبريسو مخفف بماء ساخن بطعم سلس." },
+                    {
+                        id: "hc2",
+                        name: "هوت لاتيه",
+                        price: 80,
+                        image: "",
+                        ingredients: "إسبريسو مع حليب مبخر ناعم وطبقة فوم خفيفة.",
+                        addons: [
+                            { id: "hc2_add_caramel", label: "كراميل", price: 95 },
+                            { id: "hc2_add_vanilla", label: "فانيليا", price: 95 }
+                        ]
+                    },
+                    {
+                        id: "hc3",
+                        name: "كابتشينو",
+                        price: 75,
+                        image: "",
+                        ingredients: "إسبريسو مع حليب وفوم كثيف غني.",
+                        addons: [
+                            { id: "hc3_add_caramel", label: "كراميل", price: 90 },
+                            { id: "hc3_add_vanilla", label: "فانيليا", price: 90 },
+                            { id: "hc3_add_hazelnut", label: "بندق", price: 90 }
+                        ]
+                    },
+                    { id: "hc4", name: "هوت سبانش لاتيه", price: 95, image: "", ingredients: "إسبريسو مع حليب مكثف محلى وحليب مبخر." },
+                    { id: "hc5", name: "ميكاتو سنجل", price: 65, image: "", ingredients: "شوت إسبريسو مع لمسة فوم حليب." },
+                    { id: "hc6", name: "ميكاتو دابل", price: 75, image: "", ingredients: "دابل إسبريسو مع لمسة فوم حليب." },
+                    { id: "hc7", name: "هوت كراميل ميكاتو", price: 85, image: "", ingredients: "إسبريسو وحليب مع صوص كراميل دافئ." },
+                    { id: "hc8", name: "هوت وايت ميكاتو", price: 85, image: "", ingredients: "إسبريسو وحليب مع شوكولاتة بيضاء ناعمة." },
+                    { id: "hc9", name: "هوت موكا", price: 85, image: "", ingredients: "إسبريسو وحليب مع صوص شوكولاتة غني." },
+                    { id: "hc10", name: "فلات وايت", price: 85, image: "", ingredients: "دابل إسبريسو مع مايكروفوم حليب مخملي." },
+                    { id: "hc11", name: "هوت أوريو", price: 75, image: "", ingredients: "حليب ساخن مع بسكويت أوريو مطحون." },
+                    { id: "hc12", name: "هوت لوتس", price: 75, image: "", ingredients: "حليب ساخن مع زبدة وصوص اللوتس." },
+                    { id: "hc13", name: "هوت كراميل", price: 75, image: "", ingredients: "حليب ساخن مع صوص كراميل حلو." },
+                    { id: "hc14", name: "هوت بيستاشيو", price: 85, image: "", ingredients: "حليب ساخن مع كريمة الفستق (بيستاشيو)." },
+                    { id: "hc15", name: "هوت شوكليت", price: 75, image: "", ingredients: "شوكولاتة ساخنة غنية بقوام كريمي." }
+                ]
+            },
+            {
+                id: "fridge_soft",
+                title: "🥤 ثلاجة / Soft",
+                items: [
+                    { id: "sd1", name: "بيبسي", price: 30, image: "", ingredients: "مشروب غازي بارد." },
+                    { id: "sd2", name: "سفن", price: 30, image: "", ingredients: "مشروب غازي بنكهة الليمون بارد." },
+                    { id: "sd3", name: "شويبس رمان", price: 35, image: "", ingredients: "مشروب غازي بنكهة الرمان بارد." },
+                    { id: "sd4", name: "شويبس أناناس", price: 35, image: "", ingredients: "مشروب غازي بنكهة الأناناس بارد." },
+                    { id: "sd5", name: "فيروز", price: 35, image: "", ingredients: "مشروب شعير فوار بارد." },
+                    { id: "sd6", name: "ستينج", price: 30, image: "", ingredients: "مشروب طاقة بارد." },
+                    { id: "sd7", name: "فيوري", price: 30, image: "", ingredients: "مشروب طاقة بارد." },
+                    { id: "sd8", name: "تويست كلاسيك", price: 35, image: "", ingredients: "عصير تويست كلاسيك بارد." },
+                    { id: "sd9", name: "تويست بلوبيري", price: 35, image: "", ingredients: "عصير تويست بلوبيري بارد." },
+                    { id: "sd10", name: "راني", price: 35, image: "", ingredients: "عصير راني بقطع الفاكهة بارد." },
+                    { id: "sd11", name: "ريد بول", price: 85, image: "", ingredients: "مشروب طاقة ريد بول بارد." }
+                ]
+            },
+            {
+                id: "juice_mojito",
+                title: "🍹 عصائر وموهيتو",
+                items: [
+                    { id: "fj1", name: "عصير ليمون", price: 55, image: "", ingredients: "ليمون فريش معصور طازج مع ثلج." },
+                    { id: "fj2", name: "ليمون نعناع", price: 65, image: "", ingredients: "ليمون فريش مع أوراق نعناع منعشة وثلج." },
+                    { id: "fj3", name: "عصير فراولة", price: 83, image: "", ingredients: "فراولة طبيعية طازجة بقوام منعش." },
+                    { id: "fj4", name: "عصير مانجو", price: 83, image: "", ingredients: "مانجو طبيعية غنية وباردة." },
+                    { id: "fj5", name: "عصير بطيخ", price: 83, image: "", ingredients: "بطيخ طبيعي بارد ومنعش." },
+                    { id: "fj6", name: "عصير بطيخ فانيليا", price: 97, image: "", ingredients: "بطيخ فريش مع لمسة فانيليا مميزة." },
+                    { id: "fj7", name: "عصير كيوي", price: 110, image: "", ingredients: "كيوي طبيعي طازج ومنعش." },
+                    { id: "fj8", name: "عصير بلح", price: 83, image: "", ingredients: "بلح طبيعي مع حليب أو ماء بارد." },
+                    { id: "fj9", name: "عصير كنتالوب", price: 83, image: "", ingredients: "كنتالوب طبيعي بارد ومنعش." },
+                    { id: "mj1", name: "موهيتو كلاسيك", price: 74, image: "", ingredients: "نعناع طازج، ليمون، صودا فوارة وثلج مجروش.", addons: [{ id: "mj1_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj2", name: "موهيتو مانجو", price: 74, image: "", ingredients: "نكهة مانجو، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj2_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj3", name: "موهيتو خوخ", price: 74, image: "", ingredients: "نكهة خوخ، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj3_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj4", name: "موهيتو فراولة", price: 74, image: "", ingredients: "نكهة فراولة، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj4_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj5", name: "موهيتو بلوبيري", price: 74, image: "", ingredients: "نكهة بلوبيري، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj5_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj6", name: "موهيتو أناناس", price: 74, image: "", ingredients: "نكهة أناناس، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj6_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj7", name: "موهيتو باشن فروت", price: 74, image: "", ingredients: "نكهة باشن فروت، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj7_boba", label: "بوبا", price: 15 }] }
+                ]
+            },
+            {
+                id: "smoothie_iced",
+                title: "🧊 سموذي وآيس كوفي",
+                items: [
+                    { id: "sm1", name: "سموذي ليمون", price: 80, image: "", ingredients: "سموذي ليمون مثلج بقوام ناعم." },
+                    { id: "sm2", name: "سموذي ليمون نعناع", price: 85, image: "", ingredients: "سموذي ليمون مع نعناع وثلج مجروش." },
+                    { id: "sm3", name: "سموذي بلوبيري", price: 85, image: "", ingredients: "سموذي بلوبيري مثلج ومنعش." },
+                    { id: "sm4", name: "سموذي خوخ", price: 85, image: "", ingredients: "سموذي خوخ مثلج بقوام كريمي." },
+                    { id: "sm5", name: "سموذي مانجو أناناس", price: 85, image: "", ingredients: "مزيج مانجو وأناناس مثلج استوائي." },
+                    { id: "sm6", name: "سموذي كيوي", price: 85, image: "", ingredients: "سموذي كيوي مثلج ومنعش." },
+                    { id: "sm7", name: "سموذي فراولة", price: 85, image: "", ingredients: "سموذي فراولة مثلج بكريمة ناعمة." },
+                    { id: "sm8", name: "سموذي بطيخ", price: 85, image: "", ingredients: "سموذي بطيخ مثلج ومنعش للصيف." },
+                    { id: "sm9", name: "سموذي كنتالوب", price: 85, image: "", ingredients: "سموذي كنتالوب مثلج بقوام ناعم." },
+                    { id: "ic1", name: "آيس أمريكانو", price: 75, image: "", ingredients: "إسبريسو بارد مع ماء مثلج وثلج." },
+                    { id: "ic2", name: "آيس لاتيه", price: 75, image: "", ingredients: "إسبريسو مع حليب بارد وثلج." },
+                    { id: "ic3", name: "آيس وايت موكا", price: 80, image: "", ingredients: "إسبريسو، حليب بارد، شوكولاتة بيضاء وثلج." },
+                    { id: "ic4", name: "آيس كراميل ميكاتو", price: 80, image: "", ingredients: "إسبريسو، حليب بارد، صوص كراميل وثلج." },
+                    { id: "ic5", name: "آيس موكا", price: 80, image: "", ingredients: "إسبريسو، حليب بارد، صوص شوكولاتة وثلج." },
+                    { id: "ic6", name: "آيس سبانش لاتيه", price: 95, image: "", ingredients: "إسبريسو، حليب مكثف محلى، حليب بارد وثلج." },
+                    { id: "ic7", name: "فرابيه كلاسيك", price: 85, image: "", ingredients: "قهوة مثلجة مخفوقة بقوام رغوي بارد." },
+                    { id: "ic8", name: "فرابيه وايت موكا", price: 95, image: "", ingredients: "فرابيه قهوة مع شوكولاتة بيضاء وثلج." },
+                    {
+                        id: "ic9",
+                        name: "فرابتشينو كلاسيك",
+                        price: 85,
+                        image: "",
+                        ingredients: "قهوة وحليب وثلج مخلوطة بقوام مثلج ناعم.",
+                        addons: [
+                            { id: "ic9_add_caramel", label: "كراميل", price: 95 },
+                            { id: "ic9_add_chocolate", label: "شوكليت", price: 95 }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "milkshake",
+                title: "🥤 ميلك تشيك",
+                items: [
+                    { id: "ms1", name: "ميلك شيك مانجو", price: 95, image: "", ingredients: "آيس كريم وحليب مع نكهة مانجو غنية." },
+                    { id: "ms2", name: "ميلك شيك فانيليا", price: 95, image: "", ingredients: "آيس كريم فانيليا وحليب بارد بقوام كريمي." },
+                    { id: "ms3", name: "ميلك شيك فراولة", price: 95, image: "", ingredients: "آيس كريم وحليب مع فراولة غنية." },
+                    { id: "ms4", name: "ميلك شيك بلوبيري", price: 95, image: "", ingredients: "آيس كريم وحليب مع بلوبيري لذيذ." },
+                    { id: "ms5", name: "ميلك شيك لوتس", price: 95, image: "", ingredients: "آيس كريم وحليب مع بسكويت وصوص اللوتس." },
+                    { id: "ms6", name: "ميلك شيك شوكليت", price: 95, image: "", ingredients: "آيس كريم وحليب مع صوص شوكولاتة غني." },
+                    { id: "ms7", name: "ميلك شيك كراميل", price: 95, image: "", ingredients: "آيس كريم وحليب مع صوص كراميل." },
+                    { id: "ms8", name: "ميلك شيك أوريو", price: 95, image: "", ingredients: "آيس كريم وحليب مع قطع بسكويت أوريو." },
+                    { id: "ms9", name: "ميلك شيك نوتيلا", price: 95, image: "", ingredients: "آيس كريم وحليب مع كريمة نوتيلا." },
+                    { id: "ms10", name: "ميلك شيك نوتيلا كاجو", price: 120, image: "", ingredients: "نوتيلا وحليب وآيس كريم مع كاجو محمص." },
+                    { id: "ms11", name: "ميلك شيك بيستاشيو", price: 120, image: "", ingredients: "آيس كريم وحليب مع كريمة بيستاشيو فاخرة." },
+                    { id: "ms12", name: "ميلك شيك سنيكرز", price: 120, image: "", ingredients: "آيس كريم وحليب مع شوكولاتة سنيكرز وكراميل وفول سوداني." },
+                    { id: "ms13", name: "ميلك شيك كيت كات", price: 120, image: "", ingredients: "آيس كريم وحليب مع أصابع شوكولاتة كيت كات." }
+                ]
+            },
+            {
+                id: "desserts",
+                title: "🍰 الديزرت",
+                items: [
+                    { id: "ds1", name: "مافن", price: 70, image: "", ingredients: "كيك مافن طازج وهش." },
+                    { id: "ds2", name: "دونات نوتيلا", price: 60, image: "", ingredients: "دونات طرية مغطاة بكريمة نوتيلا." },
+                    { id: "ds3", name: "دونات بيستاشيو", price: 75, image: "", ingredients: "دونات طرية مغطاة بكريمة بيستاشيو." },
+                    { id: "ds4", name: "دونات لوتس", price: 70, image: "", ingredients: "دونات طرية مغطاة بصوص اللوتس." },
+                    { id: "ds5", name: "سينابون", price: 70, image: "", ingredients: "لفائف سينابون بالقرفة مع صوص سكر كريمي." },
+                    { id: "ds6", name: "كوكيز", price: 65, image: "", ingredients: "كوكيز مخبوزة طازجة بحبيبات الشوكولاتة." },
+                    { id: "ds7", name: "إكلير", price: 55, image: "", ingredients: "إكلير محشو كريمة خفيفة ومغطى بالشوكولاتة." },
+                    { id: "ds8", name: "تيراميسو", price: 95, image: "", ingredients: "طبقات بسكويت بالقهوة مع كريمة ماسكاربوني وكاكاو." },
+                    { id: "ds9", name: "كبات مانجو", price: 95, image: "", ingredients: "كيك وكريمة مع طبقة مانجو غنية." },
+                    { id: "ds10", name: "كبات بلوبيري", price: 95, image: "", ingredients: "كيك وكريمة مع طبقة بلوبيري لذيذة." },
+                    { id: "ds11", name: "تشيز كيك ميني مانجو", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص مانجو." },
+                    { id: "ds12", name: "تشيز كيك ميني شوكولاتة", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع شوكولاتة." },
+                    { id: "ds13", name: "تشيز كيك ميني بلوبيري", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص بلوبيري." },
+                    { id: "ds14", name: "تشيز كيك ميني لوتس", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص لوتس." },
+                    { id: "ds15", name: "تشيز كيك ميني كراميل", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص كراميل." },
+                    { id: "ds16", name: "تشيز كيك ميني بيستاشيو", price: 85, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص بيستاشيو." },
+                    { id: "ds17", name: "مولتن كيك شوكولاتة", price: 95, image: "", ingredients: "كيك شوكولاتة دافئ بقلب سائل غني." },
+                    { id: "ds18", name: "مولتن كيك نوتيلا", price: 95, image: "", ingredients: "مولتن كيك دافئ محشو نوتيلا." },
+                    { id: "ds19", name: "مولتن كيك لوتس", price: 95, image: "", ingredients: "مولتن كيك دافئ محشو لوتس." },
+                    { id: "ds20", name: "مولتن كيك بيستاشيو", price: 110, image: "", ingredients: "مولتن كيك دافئ محشو بيستاشيو." },
+                    { id: "ds21", name: "كرواسون نوتيلا", price: 80, image: "", ingredients: "كرواسون مورق دافئ مع نوتيلا." },
+                    { id: "ds22", name: "كرواسون لوتس", price: 80, image: "", ingredients: "كرواسون مورق دافئ مع لوتس." },
+                    { id: "ds23", name: "كرواسون بيستاشيو", price: 80, image: "", ingredients: "كرواسون مورق دافئ مع بيستاشيو." },
+                    { id: "ds24", name: "وافل شوكولاتة", price: 80, image: "", ingredients: "وافل مقرمش من الخارج وطري من الداخل مع شوكولاتة." },
+                    { id: "ds25", name: "وافل لوتس", price: 80, image: "", ingredients: "وافل طازج مع صوص وبسكويت اللوتس." },
+                    { id: "ds26", name: "وافل نوتيلا", price: 80, image: "", ingredients: "وافل طازج مع كريمة نوتيلا." },
+                    { id: "ds27", name: "وافل بيستاشيو", price: 95, image: "", ingredients: "وافل طازج مع كريمة بيستاشيو." }
+                ]
+            }
+        ];
+
+        let customNotificationAudio = null;
+        for (const src of SOUND_CANDIDATES) {
+            const a = new Audio(encodeURI(src));
+            a.preload = "auto";
+            customNotificationAudio = a;
+            break;
+        }
+
+        function getTodayDateKey() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function getDateKeyFromTs(ts) {
+            const dObj = new Date(ts || Date.now());
+            const y = dObj.getFullYear();
+            const m = String(dObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dObj.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        let activeAlertCategory = "MENU";
+        let seenAlertIdsByCategory = { MENU: new Set(), WAITER: new Set(), SONG: new Set(), FEEDBACK: new Set() };
+        let selectedLogDate = getTodayDateKey();
+        let tableDiscountMap = {};
+
+        let adminMenuCategories = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+        let activeAdminCatId = DEFAULT_MENU_DATA[0].id;
+        let editingItemMeta = null;
+
+        let liveTablesMap = {};
+        let liveAlertsList = [];
+        let allLogRecords = [];
+        let knownAlertIds = new Set();
+        let initialAlertsLoaded = false;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let useFirestore = false;
+        const appId = typeof __app_id !== "undefined" ? __app_id : "flower-cafe-default";
+        const broadcastChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("flower_cafe_sync") : null;
+
+        function isValidLocationId(locId) {
+            return TABLE_LOCATIONS.includes(String(locId || "").trim().toLowerCase());
+        }
+
+        function formatLocationLabel(locId) {
+            return String(locId).toLowerCase() === "bar" ? "البار" : `طاولة ${locId}`;
+        }
+
+        function getAlertCategory(alert) {
+            if (alert.type === "WAITER_CALL") return "WAITER";
+            if (alert.type === "SONG_REQUEST") return "SONG";
+            if (alert.type === "FEEDBACK_REQUEST") return "FEEDBACK";
+            return "MENU";
+        }
+
+        function playFallbackSynthDing() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1318.5, ctx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.65);
+            } catch {}
+        }
+
+        window.playDingSound = function () {
+            if (customNotificationAudio) {
+                try {
+                    customNotificationAudio.currentTime = 0;
+                    const playPromise = customNotificationAudio.play();
+                    if (playPromise && typeof playPromise.catch === "function") {
+                        playPromise.catch(() => playFallbackSynthDing());
+                    }
+                    return;
+                } catch {}
+            }
+            playFallbackSynthDing();
+        };
+
+        window.verifyStaffPin = async function () {
+            const entered = (document.getElementById("staffPinInput")?.value || "").trim();
+            if (entered === STAFF_PIN) {
+                document.getElementById("staffPinModal")?.classList.add("hidden");
+                document.getElementById("staffView")?.classList.remove("hidden");
+                const picker = document.getElementById("logDatePicker");
+                if (picker) picker.value = selectedLogDate;
+                try {
+                    const savedMenu = localStorage.getItem(LOCAL_MENU_KEY);
+                    if (savedMenu) {
+                        const parsed = JSON.parse(savedMenu);
+                        if (Array.isArray(parsed) && parsed.length > 0) adminMenuCategories = parsed;
+                    }
+                } catch {}
+                renderMenuAdminUI();
+                window.playDingSound();
+                await initRealtimeSync();
+            } else {
+                document.getElementById("pinErrorMsg")?.classList.remove("hidden");
+            }
+        };
+
+        async function initRealtimeSync() {
+            try {
+                if (typeof __firebase_config !== "undefined" && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+                    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    if (currentUser) {
+                        useFirestore = true;
+                        subscribeFirestoreData();
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn("تشغيل وضع المزامنة المحلية:", err);
+            }
+
+            useFirestore = false;
+            loadLocalStateAndRender();
+
+            window.addEventListener("storage", (e) => {
+                if (e.key === LOCAL_DB_KEYS.tables || e.key === LOCAL_DB_KEYS.alerts || e.key === LOCAL_DB_KEYS.dailyOrders) {
+                    loadLocalStateAndRender();
+                }
+            });
+
+            if (broadcastChannel) {
+                broadcastChannel.onmessage = () => loadLocalStateAndRender();
+            }
+        }
+
+        function subscribeFirestoreData() {
+            if (!useFirestore || !currentUser) return;
+
+            onSnapshot(collection(db, "artifacts", appId, "public", "data", "cafe_tables"), (snapshot) => {
+                const updatedMap = {};
+                snapshot.forEach((docSnap) => { updatedMap[docSnap.id] = docSnap.data(); });
+                liveTablesMap = updatedMap;
+                renderOpenTables();
+            });
+
+            onSnapshot(collection(db, "artifacts", appId, "public", "data", "cafe_alerts"), (snapshot) => {
+                const arr = [];
+                snapshot.forEach((docSnap) => { arr.push({ id: docSnap.id, ...docSnap.data() }); });
+                arr.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                handleIncomingAlertsUpdate(arr);
+            });
+
+            onSnapshot(collection(db, "artifacts", appId, "public", "data", "cafe_daily_orders"), (snapshot) => {
+                const dailyArr = [];
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (!data.cleared) dailyArr.push({ id: docSnap.id, ...data });
+                });
+                dailyArr.sort((a, b) => (b.confirmedAt || 0) - (a.confirmedAt || 0));
+                allLogRecords = dailyArr;
+                renderDayLogs();
+            });
+
+            onSnapshot(doc(db, "artifacts", appId, "public", "data", "cafe_menu", "main_menu"), (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (Array.isArray(data.categories) && data.categories.length > 0) {
+                        adminMenuCategories = data.categories;
+                        localStorage.setItem(LOCAL_MENU_KEY, JSON.stringify(adminMenuCategories));
+                        renderMenuAdminUI();
+                    }
+                }
+            });
+        }
+
+        function loadLocalStateAndRender() {
+            try { liveTablesMap = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.tables) || "{}"); } catch { liveTablesMap = {}; }
+            try {
+                const dailyArr = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.dailyOrders) || "[]");
+                dailyArr.sort((a, b) => (b.confirmedAt || 0) - (a.confirmedAt || 0));
+                allLogRecords = dailyArr;
+            } catch { allLogRecords = []; }
+            try {
+                const arr = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.alerts) || "[]");
+                arr.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                handleIncomingAlertsUpdate(arr);
+            } catch { liveAlertsList = []; }
+
+            renderOpenTables();
+            renderDayLogs();
+        }
+
+        async function persistLiveMenu(categoriesArr) {
+            adminMenuCategories = categoriesArr;
+            localStorage.setItem(LOCAL_MENU_KEY, JSON.stringify(categoriesArr));
+            if (broadcastChannel) {
+                broadcastChannel.postMessage({ type: "menu_updated", categories: categoriesArr });
+            }
+            if (useFirestore && currentUser) {
+                await setDoc(doc(db, "artifacts", appId, "public", "data", "cafe_menu", "main_menu"), {
+                    categories: categoriesArr,
+                    updatedAt: Date.now()
+                });
+            }
+            renderMenuAdminUI();
+        }
+
+        function renderMenuAdminUI() {
+            const tabsEl = document.getElementById("menuAdminCategoryTabs");
+            if (!tabsEl) return;
+
+            if (!adminMenuCategories.some((c) => c.id === activeAdminCatId) && adminMenuCategories.length > 0) {
+                activeAdminCatId = adminMenuCategories[0].id;
+            }
+
+            tabsEl.innerHTML = adminMenuCategories.map((cat) => {
+                const isAct = cat.id === activeAdminCatId;
+                return `
+                    <button type="button" onclick="selectAdminMenuCat('${cat.id}')"
+                        class="px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 transition-all ${
+                            isAct
+                                ? "bg-[#e68aa6] text-[#220c16]"
+                                : "bg-[#381524] text-[#e5b8c8] border border-[#e68aa6]/25"
+                        }">
+                        ${cat.title}
+                    </button>
+                `;
+            }).join("");
+
+            renderMenuAdminList();
+        }
+
+        window.selectAdminMenuCat = function (catId) {
+            activeAdminCatId = catId;
+            renderMenuAdminUI();
+        };
+
+        window.renderMenuAdminList = function () {
+            const listEl = document.getElementById("menuAdminItemsList");
+            if (!listEl) return;
+
+            const query = (document.getElementById("menuAdminSearchInput")?.value || "").trim().toLowerCase();
+            const cat = adminMenuCategories.find((c) => c.id === activeAdminCatId) || adminMenuCategories[0];
+            if (!cat) return;
+
+            const items = (cat.items || []).filter((it) => !query || String(it.name || "").toLowerCase().includes(query));
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<div class="py-4 text-center text-xs text-[#e5b8c8]/75">لا توجد أصناف مطابقة في هذا القسم</div>`;
+                return;
+            }
+
+            listEl.innerHTML = items.map((item) => {
+                const isHidden = Boolean(item.hidden);
+                const hasImg = typeof item.image === "string" && item.image.trim().length > 0;
+                return `
+                    <div class="p-3 rounded-2xl bg-[#220c16]/85 border ${isHidden ? "border-rose-400/35 opacity-70" : "border-[#e68aa6]/25"} flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-full overflow-hidden bg-[#3a1525] border border-[#e5be7b]/40 flex items-center justify-center shrink-0">
+                                ${hasImg ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.outerHTML='<span>🌸</span>'" />` : `<span>🌸</span>`}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-[#fdf5f8] truncate">
+                                    ${item.name} ${isHidden ? `<span class="text-[10px] text-rose-300">(مخفي)</span>` : ""}
+                                </div>
+                                <div class="text-[11px] font-extrabold text-[#e5be7b] font-mono" dir="ltr">${item.price} EGP</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="openMenuItemEditor('${cat.id}', '${item.id}')"
+                                class="px-2.5 py-1.5 rounded-xl bg-[#471b2d] hover:bg-[#592339] text-[#fdf5f8] text-[10px] font-bold">
+                                تعديل
+                            </button>
+                            <button type="button" onclick="toggleHideMenuItem('${cat.id}', '${item.id}')"
+                                class="px-2.5 py-1.5 rounded-xl bg-[#381524] border border-[#e68aa6]/30 text-[#f4c4d2] text-[10px] font-bold">
+                                ${isHidden ? "إظهار" : "إخفاء"}
+                            </button>
+                            <button type="button" onclick="deleteMenuItem('${cat.id}', '${item.id}')"
+                                class="px-2.5 py-1.5 rounded-xl bg-rose-950/80 border border-rose-400/35 text-rose-200 text-[10px] font-bold">
+                                حذف
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        };
+
+        window.openMenuItemEditor = function (catId = null, itemId = null) {
+            const selectEl = document.getElementById("editorCategorySelect");
+            selectEl.innerHTML = adminMenuCategories.map((c) => `<option value="${c.id}">${c.title}</option>`).join("");
+
+            const targetCatId = catId || activeAdminCatId || adminMenuCategories[0].id;
+            selectEl.value = targetCatId;
+
+            if (itemId) {
+                const catObj = adminMenuCategories.find((c) => c.id === targetCatId);
+                const itemObj = catObj?.items?.find((i) => i.id === itemId);
+                if (itemObj) {
+                    editingItemMeta = { catId: targetCatId, itemId };
+                    document.getElementById("menuEditorTitle").textContent = `تعديل: ${itemObj.name}`;
+                    document.getElementById("editorItemNameInput").value = itemObj.name || "";
+                    document.getElementById("editorItemPriceInput").value = itemObj.price ?? "";
+                    document.getElementById("editorItemImageInput").value = itemObj.image || "";
+                    document.getElementById("editorItemIngredientsInput").value = itemObj.ingredients || "";
+                }
+            } else {
+                editingItemMeta = null;
+                document.getElementById("menuEditorTitle").textContent = "إضافة صنف جديد";
+                document.getElementById("editorItemNameInput").value = "";
+                document.getElementById("editorItemPriceInput").value = "";
+                document.getElementById("editorItemImageInput").value = "";
+                document.getElementById("editorItemIngredientsInput").value = "";
+            }
+
+            document.getElementById("editorErrorMsg")?.classList.add("hidden");
+            document.getElementById("menuItemEditorModal")?.classList.remove("hidden");
+        };
+
+        window.closeMenuItemEditor = function () {
+            editingItemMeta = null;
+            document.getElementById("menuItemEditorModal")?.classList.add("hidden");
+        };
+
+        window.saveMenuItemFromEditor = async function () {
+            const selectedCatId = document.getElementById("editorCategorySelect")?.value;
+            const name = (document.getElementById("editorItemNameInput")?.value || "").trim();
+            const priceVal = Number(document.getElementById("editorItemPriceInput")?.value);
+            const image = (document.getElementById("editorItemImageInput")?.value || "").trim();
+            const ingredients = (document.getElementById("editorItemIngredientsInput")?.value || "").trim();
+
+            if (!name || isNaN(priceVal) || priceVal < 0) {
+                document.getElementById("editorErrorMsg")?.classList.remove("hidden");
+                return;
+            }
+
+            const nextCats = JSON.parse(JSON.stringify(adminMenuCategories));
+            if (editingItemMeta) {
+                const oldCat = nextCats.find((c) => c.id === editingItemMeta.catId);
+                const oldIdx = oldCat?.items?.findIndex((i) => i.id === editingItemMeta.itemId) ?? -1;
+                if (oldCat && oldIdx > -1) {
+                    const existingItem = oldCat.items[oldIdx];
+                    const updatedItem = {
+                        ...existingItem,
+                        name,
+                        price: priceVal,
+                        image,
+                        ingredients: ingredients || existingItem.ingredients || "تحضير طازج يومياً على أصوله في Flower Café."
+                    };
+                    oldCat.items.splice(oldIdx, 1);
+                    const destCat = nextCats.find((c) => c.id === selectedCatId) || oldCat;
+                    destCat.items.unshift(updatedItem);
+                }
+            } else {
+                const destCat = nextCats.find((c) => c.id === selectedCatId) || nextCats[0];
+                if (destCat) {
+                    destCat.items.unshift({
+                        id: "custom_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+                        name,
+                        price: priceVal,
+                        image,
+                        ingredients: ingredients || "تحضير طازج يومياً على أصوله في Flower Café."
+                    });
+                }
+            }
+
+            await persistLiveMenu(nextCats);
+            window.closeMenuItemEditor();
+            showToast("تم حفظ وتحديث المنيو بنجاح ✓");
+        };
+
+        window.toggleHideMenuItem = async function (catId, itemId) {
+            const nextCats = JSON.parse(JSON.stringify(adminMenuCategories));
+            const cat = nextCats.find((c) => c.id === catId);
+            const item = cat?.items?.find((i) => i.id === itemId);
+            if (!item) return;
+            item.hidden = !item.hidden;
+            await persistLiveMenu(nextCats);
+            showToast(item.hidden ? "تم إخفاء الصنف من المنيو مؤقتاً" : "تم إظهار الصنف في المنيو ✓");
+        };
+
+        window.deleteMenuItem = async function (catId, itemId) {
+            const nextCats = JSON.parse(JSON.stringify(adminMenuCategories));
+            const cat = nextCats.find((c) => c.id === catId);
+            if (!cat) return;
+            cat.items = (cat.items || []).filter((i) => i.id !== itemId);
+            await persistLiveMenu(nextCats);
+            showToast("تم حذف الصنف من المنيو ✓");
+        };
+
+        window.resetMenuToDefault = async function () {
+            const freshDefault = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+            await persistLiveMenu(freshDefault);
+            showToast("تمت استعادة المنيو الافتراضي ✓");
+        };
+
+        function handleIncomingAlertsUpdate(newAlerts) {
+            const activeNew = newAlerts.filter((a) => !a.resolved);
+            if (initialAlertsLoaded) {
+                const hasBrandNewAlert = activeNew.some((a) => !knownAlertIds.has(a.id));
+                if (hasBrandNewAlert) window.playDingSound();
+            }
+            knownAlertIds = new Set(activeNew.map((a) => a.id));
+            initialAlertsLoaded = true;
+            liveAlertsList = newAlerts;
+            renderAlertCategoriesAndBadges();
+        }
+
+        window.switchAlertCategory = function (catKey) {
+            activeAlertCategory = catKey;
+            const activeAlerts = liveAlertsList.filter((a) => !a.resolved && getAlertCategory(a) === catKey);
+            activeAlerts.forEach((a) => seenAlertIdsByCategory[catKey].add(a.id));
+            renderAlertCategoriesAndBadges();
+        };
+
+        function renderAlertCategoriesAndBadges() {
+            const activeAlerts = liveAlertsList.filter((a) => !a.resolved);
+
+            ["MENU", "WAITER", "SONG", "FEEDBACK"].forEach((catKey) => {
+                const btnEl = document.getElementById(`tabBtn_${catKey}`);
+                const badgeEl = document.getElementById(`badge_${catKey}`);
+                const catItems = activeAlerts.filter((a) => getAlertCategory(a) === catKey);
+
+                if (activeAlertCategory === catKey) {
+                    catItems.forEach((a) => seenAlertIdsByCategory[catKey].add(a.id));
+                }
+
+                const unseenCount = activeAlertCategory === catKey
+                    ? 0
+                    : catItems.filter((a) => !seenAlertIdsByCategory[catKey].has(a.id)).length;
+
+                if (btnEl) {
+                    if (activeAlertCategory === catKey) {
+                        btnEl.className = "relative py-2.5 px-2 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#e68aa6] text-[#220c16]";
+                    } else {
+                        btnEl.className = "relative py-2.5 px-2 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all bg-[#381524] text-[#f4c4d2] border border-[#e68aa6]/30";
+                    }
+                }
+
+                if (badgeEl) {
+                    if (unseenCount > 0) {
+                        badgeEl.textContent = String(unseenCount);
+                        badgeEl.classList.remove("hidden");
+                    } else {
+                        badgeEl.classList.add("hidden");
+                    }
+                }
+            });
+
+            const listEl = document.getElementById("staffCategoryList");
+            if (!listEl) return;
+
+            const filtered = activeAlerts.filter((a) => getAlertCategory(a) === activeAlertCategory);
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="py-5 text-center text-xs text-[#e5b8c8]/80">لا توجد طلبات في هذا القسم حالياً 🌸</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map((alert) => {
+                const timeStr = new Date(alert.timestamp).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+                return `
+                    <div class="p-3 rounded-2xl bg-[#220c16]/85 border border-[#e68aa6]/25 alert-pulse space-y-2">
+                        <div class="flex items-start justify-between gap-2.5">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#471b2d] text-[#f4c4d2] border border-[#e68aa6]/30">
+                                        ${formatLocationLabel(alert.table)}
+                                    </span>
+                                    <span class="text-xs font-extrabold text-[#fdf5f8]">${alert.title}</span>
+                                </div>
+                                <p class="text-[11px] text-[#e5b8c8] leading-relaxed">${alert.details}</p>
+                                <span class="text-[10px] text-[#e5be7b] font-semibold block">⏰ ${timeStr}</span>
+                            </div>
+                            <button type="button" onclick="resolveStaffAlert('${alert.id}')"
+                                class="px-3 py-2 rounded-xl bg-[#43856a] text-white text-[11px] font-bold shrink-0 active:scale-95">
+                                تم الاستلام ✓
+                            </button>
+                        </div>
+                        ${
+                            alert.type === "NEW_ORDER"
+                                ? `
+                                    <button type="button" onclick="callCustomerToPickup('${alert.table}', '${(alert.orderNumber || "").replace(/'/g, "")}')"
+                                        class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#e5be7b] to-[#c49549] text-[#220c16] text-[11px] font-extrabold flex items-center justify-center gap-1.5 active:scale-95">
+                                        <span>📢 نداء الزبون لاستلام الأوردر</span>
+                                    </button>
+                                `
+                                : ""
+                        }
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.resolveStaffAlert = async function (alertId) {
+            if (useFirestore && currentUser) {
+                const target = liveAlertsList.find((a) => a.id === alertId);
+                if (target) {
+                    await setDoc(doc(db, "artifacts", appId, "public", "data", "cafe_alerts", alertId), { ...target, resolved: true });
+                }
+            } else {
+                const current = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.alerts) || "[]");
+                const updated = current.map((a) => (a.id === alertId ? { ...a, resolved: true } : a));
+                localStorage.setItem(LOCAL_DB_KEYS.alerts, JSON.stringify(updated));
+                if (broadcastChannel) broadcastChannel.postMessage({ type: "alerts_updated" });
+                loadLocalStateAndRender();
+            }
+        };
+
+        window.callCustomerToPickup = async function (tableNum, orderLabel = "") {
+            const locId = String(tableNum).toLowerCase();
+            const locLabel = formatLocationLabel(locId);
+            const callPayload = {
+                id: "PICKUP-" + Date.now() + "-" + locId,
+                table: locId,
+                active: true,
+                title: orderLabel
+                    ? `أوردركم (${orderLabel}) جاهز، تفضلوا بالاستلام 🌸`
+                    : `أوردركم جاهز، تفضلوا بالاستلام 🌸`,
+                details: `الكاشير ينادي على ${locLabel} لاستلام الطلب الآن.`,
+                calledAt: Date.now()
+            };
+
+            window.playDingSound();
+
+            try {
+                const callsMap = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.pickupCalls) || "{}");
+                callsMap[locId] = callPayload;
+                localStorage.setItem(LOCAL_DB_KEYS.pickupCalls, JSON.stringify(callsMap));
+                if (broadcastChannel) broadcastChannel.postMessage({ type: "pickup_calls_updated" });
+            } catch {}
+
+            if (useFirestore && currentUser) {
+                await setDoc(doc(db, "artifacts", appId, "public", "data", "cafe_pickup_calls", locId), callPayload);
+            }
+
+            showToast(`🔔 تم إرسال نداء استلام الأوردر إلى ${locLabel}`);
+        };
+
+        function computeDiscountedTotal(rawTotal, discountPct) {
+            const pct = Math.max(0, Math.min(100, Number(discountPct) || 0));
+            const discounted = rawTotal * (1 - pct / 100);
+            return Math.round(discounted * 100) / 100;
+        }
+
+        window.handleDiscountInput = function (tableId, val) {
+            tableDiscountMap[tableId] = val;
+            const tableCheck = liveTablesMap[tableId];
+            const rawTotal = Number(tableCheck?.total || 0);
+            const finalTotal = computeDiscountedTotal(rawTotal, val);
+            const finalEl = document.getElementById(`finalAfterDiscount_${tableId}`);
+            if (finalEl) finalEl.textContent = `${finalTotal} EGP`;
+        };
+
+        function renderOpenTables() {
+            const openTablesContainer = document.getElementById("staffOpenTablesList");
+            if (!openTablesContainer) return;
+
+            const openTables = Object.values(liveTablesMap).filter(
+                (t) => t && isValidLocationId(t.table) && t.status === "open" && t.items && t.items.length > 0
+            );
+            document.getElementById("openTablesCount").textContent = `${openTables.length} مكان مفتوح`;
+
+            if (openTables.length === 0) {
+                openTablesContainer.innerHTML = `<div class="py-5 text-center text-xs text-[#e5b8c8]/80">جميع الطاولات والبار مغلقة ومتاحة حالياً ✨</div>`;
+                return;
+            }
+
+            openTablesContainer.innerHTML = openTables.map((t) => {
+                const locLabel = formatLocationLabel(t.table);
+                const rawTotal = Number(t.total || 0);
+                const discVal = tableDiscountMap[t.table] ?? "";
+                const finalTotal = computeDiscountedTotal(rawTotal, discVal);
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-[#220c16]/85 border border-[#e68aa6]/30 space-y-2.5">
+                        <div class="flex items-center justify-between border-b border-[#e68aa6]/20 pb-2">
+                            <span class="px-3 py-1 rounded-full bg-[#471b2d] border border-[#e68aa6]/35 text-[#f4c4d2] text-xs font-extrabold">${locLabel}</span>
+                            <span class="text-sm font-extrabold text-[#e5be7b] font-mono" dir="ltr">الإجمالي: ${rawTotal} EGP</span>
+                        </div>
+
+                        <div class="space-y-1">
+                            ${t.items.map((item) => `
+                                <div class="flex justify-between text-xs text-[#fdf5f8]">
+                                    <span><strong>${item.qty}×</strong> ${item.name}</span>
+                                    <span class="text-[#e5b8c8] font-semibold font-mono" dir="ltr">${item.price * item.qty} EGP</span>
+                                </div>
+                            `).join("")}
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-[#190810] border border-[#e68aa6]/25 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <label class="text-[11px] font-bold text-[#f4c4d2]">خصم %:</label>
+                                <input type="number" min="0" max="100" step="any" value="${discVal}" placeholder="0"
+                                    oninput="handleDiscountInput('${t.table}', this.value)"
+                                    class="w-16 py-1 px-2 rounded-lg bg-[#2b101c] border border-[#e68aa6]/35 text-xs font-mono font-bold text-[#fdf5f8] text-center focus:outline-none" />
+                            </div>
+                            <div class="text-xs font-extrabold text-[#b3e8d2]">
+                                بعد الخصم: <span id="finalAfterDiscount_${t.table}" class="font-mono" dir="ltr">${finalTotal} EGP</span>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="callCustomerToPickup('${t.table}')"
+                            class="w-full py-2 px-3 rounded-xl bg-[#471b2d] hover:bg-[#592339] border border-[#e5be7b]/45 text-[#e5be7b] text-xs font-extrabold active:scale-95">
+                            📢 نداء استلام الأوردر
+                        </button>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="settleTableWithMethod('${t.table}', 'كاش')"
+                                class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#e5be7b] to-[#c49549] text-[#220c16] text-xs font-extrabold shadow active:scale-95">
+                                تحصيل كاش ✅
+                            </button>
+                            <button type="button" onclick="settleTableWithMethod('${t.table}', 'فودافون كاش')"
+                                class="py-2.5 px-2 rounded-xl bg-[#43856a] hover:bg-[#377058] text-white text-xs font-extrabold shadow active:scale-95">
+                                حاسب فودافون كاش 📱
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.settleTableWithMethod = async function (tableNum, paymentMethod) {
+            const tableCheck = liveTablesMap[tableNum];
+            const rawTotal = Number(tableCheck?.total || 0);
+            const discPct = Math.max(0, Math.min(100, Number(tableDiscountMap[tableNum] || 0)));
+            const settledTotal = computeDiscountedTotal(rawTotal, discPct);
+            const settledItems = Array.isArray(tableCheck?.items) ? [...tableCheck.items] : [];
+            const settledOrders = Array.isArray(tableCheck?.orders) ? [...tableCheck.orders] : [];
+            const locLabel = formatLocationLabel(tableNum);
+            const confirmedAt = Date.now();
+            const dateKey = getTodayDateKey();
+            const confirmedTimeStr = new Date(confirmedAt).toLocaleTimeString("ar-EG", {
+                hour: "2-digit", minute: "2-digit", second: "2-digit"
+            });
+
+            if (rawTotal > 0 || settledItems.length > 0) {
+                const baseSummary =
+                    settledItems.length > 0
+                        ? settledItems.map((i) => `${i.qty}× ${i.name}`).join("، ")
+                        : settledOrders.map((o) => o.summary).join(" • ") || "شيك مؤكد";
+                const discountNote = discPct > 0 ? ` (خصم ${discPct}% من ${rawTotal} EGP)` : "";
+
+                const record = {
+                    id: "CHK-" + confirmedAt + "-" + tableNum,
+                    recordType: "ORDER",
+                    dateKey,
+                    table: String(tableNum),
+                    total: settledTotal,
+                    itemsSummary: `${baseSummary}${discountNote}`,
+                    paymentMethod,
+                    confirmedAt,
+                    confirmedTimeStr
+                };
+
+                if (useFirestore && currentUser) {
+                    await setDoc(doc(db, "artifacts", appId, "public", "data", "cafe_daily_orders", record.id), { ...record, cleared: false });
+                } else {
+                    const current = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.dailyOrders) || "[]");
+                    current.unshift(record);
+                    localStorage.setItem(LOCAL_DB_KEYS.dailyOrders, JSON.stringify(current));
+                    if (broadcastChannel) broadcastChannel.postMessage({ type: "daily_orders_updated" });
+                }
+            }
+
+            delete tableDiscountMap[tableNum];
+
+            const closedAtTs = Date.now();
+            const closedTableObj = {
+                table: String(tableNum),
+                status: "closed",
+                items: [],
+                orders: [],
+                total: 0,
+                closedAt: closedAtTs
+            };
+
+            liveTablesMap[tableNum] = closedTableObj;
+            if (useFirestore && currentUser) {
+                await setDoc(doc(db, "artifacts", appId, "public", "data", "cafe_tables", String(tableNum)), closedTableObj);
+            } else {
+                localStorage.setItem(LOCAL_DB_KEYS.tables, JSON.stringify(liveTablesMap));
+                if (broadcastChannel) broadcastChannel.postMessage({ type: "tables_updated" });
+                loadLocalStateAndRender();
+            }
+
+            showToast(`تم إغلاق شيك ${locLabel} (${paymentMethod}) وتسجيله في السجل ✅`);
+        };
+
+        window.handleDatePickerChange = function () {
+            const val = document.getElementById("logDatePicker")?.value;
+            if (val) {
+                selectedLogDate = val;
+                renderDayLogs();
+            }
+        };
+
+        window.openExpenseModal = function () {
+            document.getElementById("expenseTitleInput").value = "";
+            document.getElementById("expenseAmountInput").value = "";
+            document.getElementById("expenseErrorMsg")?.classList.add("hidden");
+            document.getElementById("expenseModal")?.classList.remove("hidden");
+        };
+
+        window.closeExpenseModal = function () {
+            document.getElementById("expenseModal")?.classList.add("hidden");
+        };
+
+        window.saveExpenseRecord = async function () {
+            const title = (document.getElementById("expenseTitleInput")?.value || "").trim();
+            const amount = Number(document.getElementById("expenseAmountInput")?.value || 0);
+            if (!title || !(amount > 0)) {
+                document.getElementById("expenseErrorMsg")?.classList.remove("hidden");
+                return;
+            }
+
+            const nowTs = Date.now();
+            const dateKey = selectedLogDate || getTodayDateKey();
+            const timeStr = new Date(nowTs).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+
+            const expRecord = {
+                id: "EXP-" + nowTs + "-" + Math.floor(Math.random() * 1000),
+                recordType: "EXPENSE",
+                dateKey,
+                table: "مصروف",
+                total: amount,
+                itemsSummary: title,
+                paymentMethod: "مصروف",
+                confirmedAt: nowTs,
+                confirmedTimeStr: timeStr
+            };
+
+            if (useFirestore && currentUser) {
+                await setDoc(doc(db, "artifacts", appId, "public", "data", "cafe_daily_orders", expRecord.id), { ...expRecord, cleared: false });
+            } else {
+                const current = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.dailyOrders) || "[]");
+                current.unshift(expRecord);
+                localStorage.setItem(LOCAL_DB_KEYS.dailyOrders, JSON.stringify(current));
+                if (broadcastChannel) broadcastChannel.postMessage({ type: "daily_orders_updated" });
+                loadLocalStateAndRender();
+            }
+
+            window.closeExpenseModal();
+            showToast("تم تسجيل المصروف في السجل 💸");
+        };
+
+        function getRecordsForSelectedDate() {
+            return allLogRecords.filter((r) => (r.dateKey || getDateKeyFromTs(r.confirmedAt)) === selectedLogDate);
+        }
+
+        function renderDayLogs() {
+            const listEl = document.getElementById("todayConfirmedOrdersList");
+            const summaryEl = document.getElementById("dailySummaryText");
+            if (!listEl || !summaryEl) return;
+
+            const dayRecords = getRecordsForSelectedDate();
+            const ordersOnly = dayRecords.filter((r) => r.recordType !== "EXPENSE");
+            const grossTotal = ordersOnly.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+
+            summaryEl.textContent = `إجمالي الأوردرات: ${grossTotal} EGP • ${dayRecords.length} قيد`;
+
+            if (dayRecords.length === 0) {
+                listEl.innerHTML = `<div class="py-5 text-center text-xs text-[#e5b8c8]/80">لا توجد قيود مسجلة في هذا اليوم 🌸</div>`;
+                return;
+            }
+
+            listEl.innerHTML = dayRecords.map((rec) => {
+                const isExpense = rec.recordType === "EXPENSE";
+                if (isExpense) {
+                    return `
+                        <div class="p-3 rounded-2xl bg-[#182838]/90 border border-sky-400/35 flex items-start justify-between gap-2">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded-full bg-sky-950 text-sky-200 border border-sky-400/30 text-[10px] font-extrabold">
+                                        💸 مصروف مشتريات
+                                    </span>
+                                    <span class="text-[10px] text-sky-200/80 font-semibold">🕒 ${rec.confirmedTimeStr || ""}</span>
+                                </div>
+                                <p class="text-xs font-bold text-sky-100 leading-relaxed">${rec.itemsSummary}</p>
+                            </div>
+                            <span class="text-xs font-extrabold text-sky-300 font-mono shrink-0" dir="ltr">-${rec.total} EGP</span>
+                        </div>
+                    `;
+                }
+
+                const isVodafone = rec.paymentMethod === "فودافون كاش";
+                return `
+                    <div class="p-3 rounded-2xl bg-[#220c16]/80 border border-[#e68aa6]/20 flex items-start justify-between gap-2">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 rounded-full bg-[#471b2d] text-[#fdf5f8] text-[10px] font-extrabold">
+                                    ${formatLocationLabel(rec.table)}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full ${
+                                    isVodafone
+                                        ? "bg-amber-950/80 border border-amber-400/35 text-amber-200"
+                                        : "bg-[#341422] border border-[#e68aa6]/30 text-[#e5be7b]"
+                                } text-[10px] font-bold">
+                                    ${rec.paymentMethod || "كاش"}
+                                </span>
+                                <span class="text-[10px] text-[#e5b8c8] font-semibold">
+                                    🕒 ${rec.confirmedTimeStr || ""}
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-[#fdf5f8] leading-relaxed">${rec.itemsSummary}</p>
+                        </div>
+                        <span class="text-xs font-extrabold text-[#b3e8d2] font-mono shrink-0" dir="ltr">${rec.total} EGP</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.openSettlementModal = function () {
+            const dayRecords = getRecordsForSelectedDate();
+            const ordersOnly = dayRecords.filter((r) => r.recordType !== "EXPENSE");
+            const expensesOnly = dayRecords.filter((r) => r.recordType === "EXPENSE");
+
+            const grossTotal = ordersOnly.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+            const vodafoneTotal = ordersOnly
+                .filter((r) => r.paymentMethod === "فودافون كاش")
+                .reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+            const expensesTotal = expensesOnly.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+            const totalIncome = grossTotal - expensesTotal;
+            const netAfterDeductions = grossTotal - (vodafoneTotal + expensesTotal);
+
+            document.getElementById("settlementDateLabel").textContent = `تاريخ السجل: ${selectedLogDate}`;
+            document.getElementById("settleGrossTotal").textContent = `${grossTotal} EGP`;
+            document.getElementById("settleVodafoneTotal").textContent = `${vodafoneTotal} EGP`;
+            document.getElementById("settleExpensesTotal").textContent = `${expensesTotal} EGP`;
+            document.getElementById("settleTotalIncome").textContent = `${totalIncome} EGP`;
+            document.getElementById("settleNetCash").textContent = `${netAfterDeductions} EGP`;
+
+            document.getElementById("settlementModal")?.classList.remove("hidden");
+        };
+
+        window.closeSettlementModal = function () {
+            document.getElementById("settlementModal")?.classList.add("hidden");
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const banner = document.getElementById("toastBanner");
+            document.getElementById("toastMessage").textContent = msg;
+            banner.classList.remove("hidden");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add("hidden");
+            }, 3200);
+        }
+    </script>
+</body>
+</html>

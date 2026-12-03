@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Flower Café — بوتيك الورد والقهوة والهدايا</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg-wine-dark: #1f0c14;
+            --bg-berry-deep: #341321;
+            --bg-blossom-shadow: #260e18;
+            --text-ivory-rose: #fdf5f8;
+            --text-soft-blush: #e5b8c8;
+            --rose-blossom: #e68aa6;
+            --rose-deep: #a63d60;
+            --gold-warm: #e5be7b;
+            --gold-muted: #b88c48;
+            --mint-petal: #569e82;
+            --border-rose-gold: rgba(230, 138, 166, 0.30);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            font-family: "Alexandria", sans-serif;
+            background:
+                radial-gradient(circle at 50% -6%, rgba(230, 138, 166, 0.24) 0%, transparent 48%),
+                radial-gradient(circle at 12% 30%, rgba(166, 61, 96, 0.22) 0%, transparent 44%),
+                radial-gradient(circle at 88% 58%, rgba(229, 190, 123, 0.11) 0%, transparent 42%),
+                linear-gradient(175deg, var(--bg-wine-dark) 0%, var(--bg-berry-deep) 52%, var(--bg-blossom-shadow) 100%);
+            color: var(--text-ivory-rose);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-romantic {
+            font-family: "Great Vibes", cursive;
+            font-weight: 400;
+            letter-spacing: 0.8px;
+        }
+
+        .blossom-gold-text {
+            background: linear-gradient(135deg, #f8d9a0 0%, #e68aa6 52%, #f4c4d2 85%, #e5be7b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .girly-deep-card {
+            background: linear-gradient(155deg, rgba(58, 22, 37, 0.84) 0%, rgba(36, 13, 23, 0.90) 100%);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-rose-gold);
+            box-shadow:
+                0 18px 42px -14px rgba(0, 0, 0, 0.52),
+                inset 0 1px 0 rgba(253, 245, 248, 0.09);
+        }
+
+        .hero-petal-card {
+            background: radial-gradient(circle at 50% 0%, rgba(86, 32, 54, 0.92) 0%, rgba(42, 16, 27, 0.95) 75%);
+            border: 1px solid rgba(230, 138, 166, 0.38);
+            box-shadow:
+                0 22px 46px -16px rgba(0, 0, 0, 0.6),
+                0 0 28px rgba(230, 138, 166, 0.14);
+        }
+
+        .logo-petal-ring {
+            position: relative;
+            background: linear-gradient(145deg, #3b1626, #230c16);
+            border: 2px solid var(--rose-blossom);
+            box-shadow:
+                0 12px 28px rgba(0, 0, 0, 0.45),
+                0 0 0 5px rgba(229, 190, 123, 0.14);
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .ornament-divider::before,
+        .ornament-divider::after {
+            content: "";
+            height: 1px;
+            width: 48px;
+            background: linear-gradient(90deg, transparent, rgba(230, 138, 166, 0.6), transparent);
+        }
+
+        .menu-leader-line {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .menu-dots {
+            flex: 1;
+            border-bottom: 1.5px dotted rgba(230, 138, 166, 0.42);
+            margin: 0 4px;
+            transform: translateY(-3px);
+        }
+
+        .item-circle-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 1.5px solid rgba(229, 190, 123, 0.55);
+            background: linear-gradient(145deg, #471b2d, #270e19);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeInSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes callPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(229, 190, 123, 0.45); transform: scale(1); }
+            50% { box-shadow: 0 0 0 10px rgba(229, 190, 123, 0); transform: scale(1.015); }
+        }
+        .pickup-call-pulse {
+            animation: callPulse 1.6s infinite;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] w-[380px] px-4 py-3 rounded-2xl bg-[#3a1525] text-[#fdf5f8] text-xs font-semibold shadow-2xl border border-[#e68aa6]/55 flex items-center justify-between gap-2.5 transition-all">
+        <span id="toastMessage">تم الإرسال بنجاح</span>
+        <span class="text-[#e5be7b] text-sm">✦</span>
+    </div>
+
+    <header class="w-full max-w-[460px] mx-auto px-4 pt-5 pb-3">
+        <div class="hero-petal-card rounded-[32px] px-5 pt-4 pb-5 text-center relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+                <div id="headerLocationBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#240d17] text-[#f4c4d2] border border-[#e68aa6]/35 text-[11px] font-bold tracking-wide">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#e68aa6]"></span>
+                    <span>طاولة</span>
+                    <span id="headerTableNum">1</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center">
+                <div class="logo-petal-ring w-24 h-24 rounded-full overflow-hidden flex items-center justify-center mb-3">
+                    <img id="cafeLogoImg" src="logo.png" alt="Flower Café Logo"
+                        class="w-full h-full object-cover"
+                        onerror="handleLogoFallback(this)" />
+                </div>
+
+                <h1 class="font-romantic text-[2.7rem] leading-[1.05] blossom-gold-text" dir="ltr">
+                    Flower Café
+                </h1>
+
+                <div class="ornament-divider my-1.5">
+                    <span class="text-[10px] text-[#e68aa6]">✦</span>
+                </div>
+
+                <p class="text-[11px] font-medium text-[#e5b8c8] tracking-wide">
+                    قهوة مختصة • ركن هدايا 🌸
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main id="customerView" class="w-full max-w-[460px] mx-auto px-4 space-y-4 animate-fade-in">
+
+        <div id="pickupCallBanner" class="hidden rounded-[26px] p-4 bg-gradient-to-r from-[#5a1e35] via-[#3d1425] to-[#5a1e35] border-2 border-[#e5be7b] shadow-2xl pickup-call-pulse">
+            <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#e5be7b] text-[#220c16] text-[10px] font-extrabold">
+                        <span>🔔 أوردرك جاهز للاستلام!</span>
+                    </div>
+                    <h3 id="pickupCallTitle" class="text-sm font-extrabold text-[#fdf5f8]">
+                        أوردركم جاهز، تفضلوا بالاستلام 🌸
+                    </h3>
+                    <p id="pickupCallDetails" class="text-[11px] text-[#f4c4d2] leading-relaxed">
+                        يرجى التوجه لاستلام طلبكم الآن.
+                    </p>
+                </div>
+                <button type="button" onclick="dismissPickupCall()"
+                    class="px-2.5 py-1.5 rounded-xl bg-[#220c16]/85 border border-[#e68aa6]/35 text-[10px] font-bold text-[#fdf5f8] shrink-0 active:scale-95">
+                    حسناً ✓
+                </button>
+            </div>
+        </div>
+
+        <div class="space-y-2.5">
+            <button type="button" onclick="openMenuModal()"
+                class="w-full rounded-[24px] py-4 px-5 flex items-center justify-between text-white shadow-lg active:scale-[0.99] transition-all bg-gradient-to-r from-[#d96b8d] via-[#ad4264] to-[#78233f] border border-[#f4c4d2]/45">
+                <div class="flex items-center gap-3">
+                    <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 text-xl flex items-center justify-center shrink-0">
+                        ☕
+                    </span>
+                    <div class="text-right">
+                        <div class="text-sm font-extrabold">المنيو والطلب</div>
+                        <div class="text-[10px] text-[#ffe9f0]">مشروبات ساخنة، باردة، موهيتو، ميلك شيك وديزرت 🌸</div>
+                    </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white/15 text-[11px] font-extrabold">اطلب الآن ✦</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="callWaiter()"
+                    class="girly-deep-card rounded-[22px] p-3.5 flex items-center justify-center gap-2.5 text-center active:scale-95 transition-all hover:border-[#e68aa6]/65">
+                    <span class="w-10 h-10 rounded-2xl bg-[#471b2d] border border-[#e68aa6]/30 text-lg flex items-center justify-center shrink-0">
+                        🔔
+                    </span>
+                    <div class="text-right">
+                        <div class="text-xs font-extrabold text-[#fdf5f8]">نداء الويتر</div>
+                        <div class="text-[9px] text-[#e5b8c8]">خدمة سريعة</div>
+                    </div>
+                </button>
+
+                <button type="button" onclick="openSongModal()"
+                    class="girly-deep-card rounded-[22px] p-3.5 flex items-center justify-center gap-2.5 text-center active:scale-95 transition-all hover:border-[#e5be7b]/65 border-[#e5be7b]/35">
+                    <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#4b1d30] to-[#2c101c] border border-[#e5be7b]/45 text-lg flex items-center justify-center text-[#e5be7b] shrink-0">
+                        🎵
+                    </span>
+                    <div class="text-right">
+                        <div class="text-xs font-extrabold text-[#f4c4d2]">طلب أغنية</div>
+                        <div class="text-[9px] text-[#e5b8c8]">على ذوقك ✨</div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <section class="girly-deep-card rounded-[28px] p-5">
+            <div class="flex items-center justify-between border-b border-[#e68aa6]/20 pb-3 mb-3.5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-[#471b2d] border border-[#e68aa6]/30 flex items-center justify-center text-base">🧾</span>
+                    <div>
+                        <h2 id="checkCardTitle" class="text-xs font-extrabold text-[#fdf5f8]">شيك طاولة 1 المفتوح</h2>
+                        <p class="text-[10px] text-[#e5b8c8]">تُجمع كافة طلباتكم في فاتورة واحدة</p>
+                    </div>
+                </div>
+                <span id="checkStatusBadge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#471b2d] text-[#f4c4d2] border border-[#e68aa6]/30">
+                    لا توجد طلبات بعد
+                </span>
+            </div>
+
+            <div id="checkItemsList" class="space-y-2 max-h-[210px] overflow-y-auto no-scrollbar mb-3.5">
+                <div class="py-6 text-center text-xs text-[#e5b8c8]/85 leading-relaxed">
+                    شيك الطاولة فارغ حالياً 🌸<br />
+                    اضغطوا على <strong class="text-[#f4c4d2]">«المنيو والطلب»</strong> لاختيار مشروباتكم
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-[#220c16]/85 rounded-2xl px-4 py-3 border border-[#e68aa6]/25 mb-3.5">
+                <span class="text-xs font-bold text-[#fdf5f8]">إجمالي الشيك الحالي</span>
+                <span id="checkTotalAmount" class="text-base font-extrabold text-[#e5be7b] font-mono" dir="ltr">0 EGP</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="requestPaperCheck()"
+                    class="py-3 px-3 rounded-2xl bg-[#4a1c2f] hover:bg-[#592339] border border-[#e68aa6]/35 text-[#fdf5f8] text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all">
+                    <span>طلب الشيك</span>
+                    <span>🧾</span>
+                </button>
+
+                <button type="button" onclick="toggleInstaPayVodafoneCard()"
+                    class="py-3 px-3 rounded-2xl bg-gradient-to-r from-[#e5be7b] to-[#c49549] text-[#220c16] text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+                    <span>InstaPay / فودافون</span>
+                    <span>📱</span>
+                </button>
+            </div>
+
+            <div id="instaPayVodafoneBox" class="hidden mt-3.5 p-4 rounded-2xl bg-[#220c16]/90 border border-[#e68aa6]/45 animate-fade-in">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-extrabold text-[#fdf5f8]">التحويل الإلكتروني السريع</span>
+                    <span id="onlinePayAmountBadge" class="text-xs font-extrabold text-[#e5be7b] font-mono" dir="ltr">0 EGP</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 bg-[#341422] rounded-xl p-2.5 border border-[#e68aa6]/30 mb-2.5">
+                    <div class="text-right">
+                        <div class="text-[10px] text-[#e5b8c8]">رقم InstaPay / فودافون كاش:</div>
+                        <div id="instapayNumberDisplay" class="font-mono text-sm font-extrabold text-[#e5be7b] tracking-wider select-all">
+                            01007215194
+                        </div>
+                    </div>
+                    <button type="button" id="copyNumberBtn" onclick="copyPaymentNumber()"
+                        class="px-3 py-2 rounded-xl bg-[#4a1c2f] hover:bg-[#5c253c] border border-[#e68aa6]/35 text-[#fdf5f8] text-xs font-bold flex items-center gap-1 shrink-0 active:scale-95 transition-all">
+                        <span>نسخ الرقم</span>
+                        <span>📋</span>
+                    </button>
+                </div>
+
+                <button type="button" onclick="confirmInstaPayVodafoneTransfer()"
+                    class="w-full py-2.5 px-3 rounded-xl bg-[#43856a] hover:bg-[#377058] text-white text-xs font-bold shadow-sm active:scale-95 transition-transform">
+                    تم التحويل — إبلاغ الكاشير ✅
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="songModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-[370px] girly-deep-card rounded-[28px] p-5 border border-[#e68aa6]/45 animate-fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-xl bg-[#471b2d] border border-[#e5be7b]/35 flex items-center justify-center text-base text-[#e5be7b]">🎵</span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-[#fdf5f8]">اطلب أغنية على ذوقك</h3>
+                        <p class="text-[10px] text-[#e5b8c8]">اختر أغنية لتُشغّل في أجواء المكان</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeSongModal()"
+                    class="w-8 h-8 rounded-full bg-[#471b2d] text-[#fdf5f8] font-bold flex items-center justify-center active:scale-90">
+                    ✕
+                </button>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mb-3 pb-1">
+                <button type="button" onclick="fillSongMood('أغنية هادئة ورومانسية ✨')"
+                    class="px-2.5 py-1 rounded-full bg-[#44192b] border border-[#e68aa6]/30 text-[10px] font-bold text-[#f4c4d2] whitespace-nowrap">
+                    هادئة ورومانسية ✨
+                </button>
+                <button type="button" onclick="fillSongMood('موسيقى قهوة مريحة ☕')"
+                    class="px-2.5 py-1 rounded-full bg-[#44192b] border border-[#e68aa6]/30 text-[10px] font-bold text-[#fdf5f8] whitespace-nowrap">
+                    موسيقى قهوة ☕
+                </button>
+                <button type="button" onclick="fillSongMood('أغنية طربي / كلاسيك 🎶')"
+                    class="px-2.5 py-1 rounded-full bg-[#44192b] border border-[#e68aa6]/30 text-[10px] font-bold text-[#fdf5f8] whitespace-nowrap">
+                    طربي / كلاسيك 🎶
+                </button>
+            </div>
+
+            <div class="space-y-2.5 mb-3.5">
+                <input type="text" id="songTitleInput" placeholder="اسم الأغنية أو الفنان..."
+                    class="w-full py-2.5 px-3.5 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-xs text-[#fdf5f8] placeholder-[#b98c9d] focus:outline-none focus:border-[#e68aa6]" />
+                <input type="text" id="songNoteInput" placeholder="ملاحظة إضافية (اختياري)..."
+                    class="w-full py-2.5 px-3.5 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/25 text-xs text-[#fdf5f8] placeholder-[#b98c9d] focus:outline-none focus:border-[#e68aa6]" />
+            </div>
+
+            <p id="songErrorMsg" class="hidden text-[11px] text-rose-300 font-bold mb-2">اكتب اسم الأغنية أو اختر مود الأول 🎵</p>
+
+            <button type="button" onclick="submitSongRequest()"
+                class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#e5be7b] to-[#c49549] text-[#220c16] text-xs font-extrabold shadow-lg active:scale-95 transition-transform">
+                إرسال طلب الأغنية 🎵
+            </button>
+        </div>
+    </div>
+
+    <div id="feedbackModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-[375px] girly-deep-card rounded-[28px] p-5 border border-[#e68aa6]/45 animate-fade-in">
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-xl bg-[#471b2d] border border-[#e68aa6]/35 flex items-center justify-center text-base">💬</span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-[#fdf5f8]">رأي أو شكوى عن المكان</h3>
+                        <p class="text-[10px] text-[#e5b8c8]">شاركنا رأيك أو أي حاجة مضايقاك لنحسّنها</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeFeedbackModal()"
+                    class="w-8 h-8 rounded-full bg-[#471b2d] text-[#fdf5f8] font-bold flex items-center justify-center active:scale-90">
+                    ✕
+                </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5 mb-3">
+                <button type="button" id="fbTypeBtn_رأي" onclick="selectFeedbackType('رأي')"
+                    class="py-1.5 px-2 rounded-xl text-[10px] font-extrabold transition-all bg-[#e68aa6] text-[#220c16]">
+                    رأي عن المكان ✨
+                </button>
+                <button type="button" id="fbTypeBtn_ملاحظة" onclick="selectFeedbackType('ملاحظة')"
+                    class="py-1.5 px-2 rounded-xl text-[10px] font-extrabold transition-all bg-[#381524] text-[#f4c4d2] border border-[#e68aa6]/30">
+                    شيء مضايقني 💭
+                </button>
+                <button type="button" id="fbTypeBtn_شكوى" onclick="selectFeedbackType('شكوى')"
+                    class="py-1.5 px-2 rounded-xl text-[10px] font-extrabold transition-all bg-[#381524] text-[#f4c4d2] border border-[#e68aa6]/30">
+                    شكوى ⚠️
+                </button>
+            </div>
+
+            <div class="mb-3.5">
+                <textarea id="feedbackTextInput" rows="4" placeholder="اكتب رأيك في المكان أو شكواك أو أي شيء مضايقك هنا..."
+                    class="w-full p-3 rounded-xl bg-[#1d0a12] border border-[#e68aa6]/35 text-xs text-[#fdf5f8] placeholder-[#b98c9d] focus:outline-none focus:border-[#e68aa6] resize-none"></textarea>
+            </div>
+
+            <p id="feedbackErrorMsg" class="hidden text-[11px] text-rose-300 font-bold mb-2">اكتب رأيك أو شكواك الأول قبل الإرسال 💬</p>
+
+            <button type="button" onclick="submitFeedbackRequest()"
+                class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#d96b8d] to-[#993252] text-white text-xs font-extrabold shadow-lg active:scale-95 transition-transform">
+                إرسال إلى الإدارة 💬
+            </button>
+        </div>
+    </div>
+
+    <div id="itemDetailModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-[390px] girly-deep-card rounded-[28px] p-4 border border-[#e68aa6]/50 space-y-3 animate-fade-in">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 id="detailModalTitle" class="text-sm font-extrabold text-[#fdf5f8]">اسم الصنف</h3>
+                    <p id="detailModalPrice" class="text-xs font-extrabold text-[#e5be7b] font-mono" dir="ltr">0 EGP</p>
+                </div>
+                <button type="button" onclick="closeItemDetailModal()"
+                    class="w-8 h-8 rounded-full bg-[#471b2d] text-[#fdf5f8] font-bold flex items-center justify-center active:scale-90">
+                    ✕
+                </button>
+            </div>
+
+            <div class="relative rounded-2xl overflow-hidden bg-[#190910] border border-[#e68aa6]/35 aspect-square flex items-center justify-center">
+                <img id="detailModalImg" src="" alt="" class="hidden w-full h-full object-cover" />
+
+                <div id="detailModalPlaceholder" class="w-full h-full p-5 flex flex-col items-center justify-center text-center bg-[radial-gradient(circle_at_50%_25%,rgba(230,138,166,0.22),rgba(25,9,16,0.96)_75%)] pb-16">
+                    <div class="w-20 h-20 rounded-full bg-[#381424] border-2 border-[#e5be7b]/60 flex items-center justify-center text-3xl shadow-lg mb-2">
+                        <span id="detailFallbackEmoji">🌸</span>
+                    </div>
+                    <p class="text-[11px] font-bold text-[#f4c4d2]">صورة الصنف قيد الإضافة</p>
+                </div>
+
+                <div class="absolute inset-x-0 bottom-0 pt-7 pb-3 px-3.5 bg-gradient-to-t from-[#14060d]/95 via-[#220b15]/85 to-transparent text-right">
+                    <div class="text-[10px] font-extrabold text-[#e5be7b] mb-0.5">✦ المكونات</div>
+                    <p id="detailModalIngredients" class="text-[10.5px] leading-[1.55] font-normal text-[#fdf5f8]/95">
+                        تحضير طازج يومياً على أصوله في Flower Café.
+                    </p>
+                </div>
+            </div>
+
+            <div id="detailQuickNotesBox" class="hidden p-3 rounded-2xl bg-[#220c16]/90 border border-[#e68aa6]/30 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold text-[#f4c4d2]">ملاحظات سريعة أثناء الطلب (اختياري)</span>
+                    <span class="text-[9px] text-[#e5b8c8]">للمشروبات ذات الإضافات</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-note="سكر قليل" onclick="toggleQuickNote(this)"
+                        class="quick-note-btn px-2.5 py-1 rounded-full bg-[#381524] border border-[#e68aa6]/30 text-[10px] font-bold text-[#fdf5f8] transition-all">
+                        سكر قليل
+                    </button>
+                    <button type="button" data-note="ثلج زيادة" onclick="toggleQuickNote(this)"
+                        class="quick-note-btn px-2.5 py-1 rounded-full bg-[#381524] border border-[#e68aa6]/30 text-[10px] font-bold text-[#fdf5f8] transition-all">
+                        ثلج زيادة
+                    </button>
+                    <button type="button" data-note="بدون ثلج" onclick="toggleQuickNote(this)"
+                        class="quick-note-btn px-2.5 py-1 rounded-full bg-[#381524] border border-[#e68aa6]/30 text-[10px] font-bold text-[#fdf5f8] transition-all">
+                        بدون ثلج
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" onclick="addCurrentDetailItemToCart()"
+                class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#d96b8d] to-[#993252] text-white text-xs font-extrabold shadow-lg flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+                <span>+ إضافة إلى الطلب</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="menuModal" class="fixed inset-0 z-40 hidden bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center">
+        <div class="w-full max-w-[490px] h-[90dvh] sm:h-[85dvh] bg-[#260e18] rounded-t-[32px] sm:rounded-[32px] border-t-2 sm:border-2 border-[#e68aa6]/45 flex flex-col overflow-hidden shadow-2xl animate-fade-in">
+            <div class="px-5 py-3.5 bg-[#351422] border-b border-[#e68aa6]/25 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="text-sm font-extrabold text-[#fdf5f8]">قائمة <span class="font-romantic text-2xl blossom-gold-text" dir="ltr">Flower Café</span></h3>
+                    <p id="menuTargetLocationSub" class="text-[10px] text-[#e5b8c8]">الطلب لـ طاولة 1</p>
+                </div>
+                <button type="button" onclick="closeMenuModal()"
+                    class="w-8 h-8 rounded-full bg-[#4a1d30] text-[#fdf5f8] font-bold flex items-center justify-center active:scale-90">
+                    ✕
+                </button>
+            </div>
+
+            <div id="categoryTabs" class="px-3.5 py-2.5 bg-[#2e111d] border-b border-[#e68aa6]/20 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+            </div>
+
+            <div id="menuItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-2.5">
+            </div>
+
+            <div class="p-4 bg-[#351422] border-t border-[#e68aa6]/30 shrink-0">
+                <div class="flex items-center justify-between mb-2.5 text-xs">
+                    <span class="font-bold text-[#e5b8c8]">
+                        الأصناف المختارة: <strong id="cartCountBadge" class="text-[#fdf5f8]">0</strong>
+                    </span>
+                    <span class="font-bold text-[#e5b8c8]">
+                        إجمالي السلة: <strong id="cartTotalBadge" class="text-sm text-[#e5be7b] font-mono" dir="ltr">0 EGP</strong>
+                    </span>
+                </div>
+                <button type="button" id="submitOrderBtn" onclick="submitCartOrder()"
+                    class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#d96b8d] to-[#993252] text-white text-sm font-extrabold shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-transform disabled:opacity-45">
+                    <span>تأكيد الطلب وإرساله</span>
+                    <span>✦</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="w-full max-w-[460px] mx-auto px-4 mt-6 text-center text-[11px] text-[#e5b8c8]">
+        <p><span class="font-romantic text-xl blossom-gold-text align-middle" dir="ltr">Flower Café</span> 🌸</p>
+    </footer>
+
+    <nav aria-label="روابط التواصل والرأي"
+        class="fixed bottom-0 left-0 right-0 z-30 bg-[#220c16]/92 backdrop-blur-md border-t border-[#e68aa6]/35 shadow-[0_-8px_24px_rgba(0,0,0,0.45)]">
+        <div class="max-w-[460px] mx-auto px-4 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <a href="https://www.instagram.com/flower_cafe_1?cnvx=b2ZuanJ2c2xrdjdj" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram" title="Instagram"
+                    class="w-8 h-8 rounded-full bg-[#381524] border border-[#e68aa6]/35 flex items-center justify-center shadow-2xs active:scale-95 transition-transform">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="igGrad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#F58529"/>
+                                <stop offset="50%" stop-color="#DD2A7B"/>
+                                <stop offset="100%" stop-color="#E5BE7B"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="2" y="2" width="20" height="20" rx="6" stroke="url(#igGrad)" stroke-width="2.2"/>
+                        <circle cx="12" cy="12" r="4.5" stroke="url(#igGrad)" stroke-width="2.2"/>
+                        <circle cx="17.5" cy="6.5" r="1.3" fill="#E5BE7B"/>
+                    </svg>
+                </a>
+
+                <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"
+                    aria-label="Facebook" title="Facebook"
+                    class="w-8 h-8 rounded-full bg-[#381524] border border-[#e68aa6]/35 flex items-center justify-center shadow-2xs active:scale-95 transition-transform">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z" fill="#f4c4d2"/>
+                    </svg>
+                </a>
+            </div>
+
+            <button type="button" onclick="openFeedbackModal()"
+                class="px-3 py-1.5 rounded-full bg-[#381524] hover:bg-[#491b2f] border border-[#e68aa6]/45 text-[#fdf5f8] text-[11px] font-extrabold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all shrink-0">
+                <span>💬</span>
+                <span>رأي وشكوى</span>
+            </button>
+        </div>
+    </nav>
+
+    <script type="module">
+        window.__firebase_config = JSON.stringify({
+            apiKey: "AIzaSyDojcsWIWXZmrmttmOv1EAmvkVk_Uw0LOg",
+            authDomain: "flower-cafe-4c64a.firebaseapp.com",
+            projectId: "flower-cafe-4c64a",
+            storageBucket: "flower-cafe-4c64a.firebasestorage.app",
+            messagingSenderId: "538805587915",
+            appId: "1:538805587915:web:03500d349030a916aab04e",
+            measurementId: "G-9H9V81W63N"
+        });
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const SOUND_CANDIDATES = [
+            "Bell Sound.mp3",
+            "Bell Sound.wav",
+            "Bell Sound.ogg",
+            "Bell Sound.m4a",
+            "bell-sound.mp3",
+            "notification.mp3"
+        ];
+        let customNotificationAudio = null;
+
+        function initNotificationAudio() {
+            for (const src of SOUND_CANDIDATES) {
+                const audio = new Audio(encodeURI(src));
+                audio.preload = "auto";
+                customNotificationAudio = audio;
+                break;
+            }
+        }
+        initNotificationAudio();
+
+        function playFallbackSynthDing() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(1318.5, ctx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.65);
+            } catch {}
+        }
+
+        function playCustomerPickupSound() {
+            if (customNotificationAudio) {
+                try {
+                    customNotificationAudio.currentTime = 0;
+                    const playPromise = customNotificationAudio.play();
+                    if (playPromise && typeof playPromise.catch === "function") {
+                        playPromise.catch(() => playFallbackSynthDing());
+                    }
+                    return;
+                } catch {}
+            }
+            playFallbackSynthDing();
+        }
+
+        const LOGO_CANDIDATES = ["logo.png", "logo.jpg", "logo.jpeg", "logo.webp"];
+        let logoCandidateIdx = 0;
+
+        window.handleLogoFallback = function (imgEl) {
+            logoCandidateIdx++;
+            if (logoCandidateIdx < LOGO_CANDIDATES.length) {
+                imgEl.src = LOGO_CANDIDATES[logoCandidateIdx];
+            } else {
+                imgEl.outerHTML = `<span class="text-3xl">🌸</span>`;
+            }
+        };
+
+        const CAFE_CONFIG = {
+            instapayNumber: "01007215194",
+            waiterCooldownMs: 2 * 60 * 1000
+        };
+
+        const TABLE_LOCATIONS = ["1", "2", "3", "4", "5", "bar"];
+
+        const DEFAULT_MENU_DATA = [
+            {
+                id: "hot_drinks",
+                title: "☕ المشروبات الساخنة",
+                items: [
+                    { id: "hd1", name: "شاي", price: 32, image: "", ingredients: "أوراق شاي أسود فاخرة مع ماء ساخن." },
+                    { id: "hd2", name: "شاي باللبن", price: 48, image: "", ingredients: "شاي أسود غني مع حليب ساخن كريمي." },
+                    { id: "hd3", name: "كركديه", price: 32, image: "", ingredients: "أزهار كركديه طبيعية منقوعة بعناية." },
+                    { id: "hd4", name: "ينسون", price: 32, image: "", ingredients: "حبات ينسون طبيعية دافئة ومهدئة." },
+                    { id: "hd5", name: "أعشاب", price: 53, image: "", ingredients: "توليفة أعشاب طبيعية عطرية دافئة." },
+                    { id: "hd6", name: "سحلب مكسرات", price: 75, image: "", ingredients: "سحلب كريمي مع حليب ومكسرات مشكلة وجوز هند." },
+                    { id: "hd7", name: "قهوة تركي", price: 40, image: "", ingredients: "بن مطحون طازج محضّر على نار هادئة." },
+                    { id: "hd8", name: "قهوة فرنساوي", price: 55, image: "", ingredients: "بن مع حليب ونكهة فرنسية ناعمة." },
+                    { id: "hd9", name: "قهوة نوتيلا", price: 70, image: "", ingredients: "قهوة غنية ممزوجة بكريمة نوتيلا الشوكولاتة والبندق." },
+                    { id: "hd10", name: "إسبريسو سنجل", price: 55, image: "", ingredients: "شوت إسبريسو مركز بطبقة كريما غنية." },
+                    { id: "hd11", name: "إسبريسو دابل", price: 65, image: "", ingredients: "دابل شوت إسبريسو بطعم قهوة قوي ومتوازن." },
+                    { id: "hd12", name: "نسكافيه بلاك", price: 45, image: "", ingredients: "قهوة سريعة الذوبان سوداء بنكهة كلاسيكية." },
+                    { id: "hd13", name: "نسكافيه", price: 65, image: "", ingredients: "نسكافيه مع حليب ساخن ورغوة خفيفة." },
+                    { id: "hd14", name: "مياه", price: 10, image: "", ingredients: "زجاجة مياه معدنية نقية." },
+                    { id: "hc1", name: "هوت أمريكانو", price: 75, image: "", ingredients: "إسبريسو مخفف بماء ساخن بطعم سلس." },
+                    {
+                        id: "hc2",
+                        name: "هوت لاتيه",
+                        price: 80,
+                        image: "",
+                        ingredients: "إسبريسو مع حليب مبخر ناعم وطبقة فوم خفيفة.",
+                        addons: [
+                            { id: "hc2_add_caramel", label: "كراميل", price: 95 },
+                            { id: "hc2_add_vanilla", label: "فانيليا", price: 95 }
+                        ]
+                    },
+                    {
+                        id: "hc3",
+                        name: "كابتشينو",
+                        price: 75,
+                        image: "",
+                        ingredients: "إسبريسو مع حليب وفوم كثيف غني.",
+                        addons: [
+                            { id: "hc3_add_caramel", label: "كراميل", price: 90 },
+                            { id: "hc3_add_vanilla", label: "فانيليا", price: 90 },
+                            { id: "hc3_add_hazelnut", label: "بندق", price: 90 }
+                        ]
+                    },
+                    { id: "hc4", name: "هوت سبانش لاتيه", price: 95, image: "", ingredients: "إسبريسو مع حليب مكثف محلى وحليب مبخر." },
+                    { id: "hc5", name: "ميكاتو سنجل", price: 65, image: "", ingredients: "شوت إسبريسو مع لمسة فوم حليب." },
+                    { id: "hc6", name: "ميكاتو دابل", price: 75, image: "", ingredients: "دابل إسبريسو مع لمسة فوم حليب." },
+                    { id: "hc7", name: "هوت كراميل ميكاتو", price: 85, image: "", ingredients: "إسبريسو وحليب مع صوص كراميل دافئ." },
+                    { id: "hc8", name: "هوت وايت ميكاتو", price: 85, image: "", ingredients: "إسبريسو وحليب مع شوكولاتة بيضاء ناعمة." },
+                    { id: "hc9", name: "هوت موكا", price: 85, image: "", ingredients: "إسبريسو وحليب مع صوص شوكولاتة غني." },
+                    { id: "hc10", name: "فلات وايت", price: 85, image: "", ingredients: "دابل إسبريسو مع مايكروفوم حليب مخملي." },
+                    { id: "hc11", name: "هوت أوريو", price: 75, image: "", ingredients: "حليب ساخن مع بسكويت أوريو مطحون." },
+                    { id: "hc12", name: "هوت لوتس", price: 75, image: "", ingredients: "حليب ساخن مع زبدة وصوص اللوتس." },
+                    { id: "hc13", name: "هوت كراميل", price: 75, image: "", ingredients: "حليب ساخن مع صوص كراميل حلو." },
+                    { id: "hc14", name: "هوت بيستاشيو", price: 85, image: "", ingredients: "حليب ساخن مع كريمة الفستق (بيستاشيو)." },
+                    { id: "hc15", name: "هوت شوكليت", price: 75, image: "", ingredients: "شوكولاتة ساخنة غنية بقوام كريمي." }
+                ]
+            },
+            {
+                id: "fridge_soft",
+                title: "🥤 ثلاجة / Soft",
+                items: [
+                    { id: "sd1", name: "بيبسي", price: 30, image: "", ingredients: "مشروب غازي بارد." },
+                    { id: "sd2", name: "سفن", price: 30, image: "", ingredients: "مشروب غازي بنكهة الليمون بارد." },
+                    { id: "sd3", name: "شويبس رمان", price: 35, image: "", ingredients: "مشروب غازي بنكهة الرمان بارد." },
+                    { id: "sd4", name: "شويبس أناناس", price: 35, image: "", ingredients: "مشروب غازي بنكهة الأناناس بارد." },
+                    { id: "sd5", name: "فيروز", price: 35, image: "", ingredients: "مشروب شعير فوار بارد." },
+                    { id: "sd6", name: "ستينج", price: 30, image: "", ingredients: "مشروب طاقة بارد." },
+                    { id: "sd7", name: "فيوري", price: 30, image: "", ingredients: "مشروب طاقة بارد." },
+                    { id: "sd8", name: "تويست كلاسيك", price: 35, image: "", ingredients: "عصير تويست كلاسيك بارد." },
+                    { id: "sd9", name: "تويست بلوبيري", price: 35, image: "", ingredients: "عصير تويست بلوبيري بارد." },
+                    { id: "sd10", name: "راني", price: 35, image: "", ingredients: "عصير راني بقطع الفاكهة بارد." },
+                    { id: "sd11", name: "ريد بول", price: 85, image: "", ingredients: "مشروب طاقة ريد بول بارد." }
+                ]
+            },
+            {
+                id: "juice_mojito",
+                title: "🍹 عصائر وموهيتو",
+                items: [
+                    { id: "fj1", name: "عصير ليمون", price: 55, image: "", ingredients: "ليمون فريش معصور طازج مع ثلج." },
+                    { id: "fj2", name: "ليمون نعناع", price: 65, image: "", ingredients: "ليمون فريش مع أوراق نعناع منعشة وثلج." },
+                    { id: "fj3", name: "عصير فراولة", price: 83, image: "", ingredients: "فراولة طبيعية طازجة بقوام منعش." },
+                    { id: "fj4", name: "عصير مانجو", price: 83, image: "", ingredients: "مانجو طبيعية غنية وباردة." },
+                    { id: "fj5", name: "عصير بطيخ", price: 83, image: "", ingredients: "بطيخ طبيعي بارد ومنعش." },
+                    { id: "fj6", name: "عصير بطيخ فانيليا", price: 97, image: "", ingredients: "بطيخ فريش مع لمسة فانيليا مميزة." },
+                    { id: "fj7", name: "عصير كيوي", price: 110, image: "", ingredients: "كيوي طبيعي طازج ومنعش." },
+                    { id: "fj8", name: "عصير بلح", price: 83, image: "", ingredients: "بلح طبيعي مع حليب أو ماء بارد." },
+                    { id: "fj9", name: "عصير كنتالوب", price: 83, image: "", ingredients: "كنتالوب طبيعي بارد ومنعش." },
+                    { id: "mj1", name: "موهيتو كلاسيك", price: 74, image: "", ingredients: "نعناع طازج، ليمون، صودا فوارة وثلج مجروش.", addons: [{ id: "mj1_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj2", name: "موهيتو مانجو", price: 74, image: "", ingredients: "نكهة مانجو، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj2_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj3", name: "موهيتو خوخ", price: 74, image: "", ingredients: "نكهة خوخ، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj3_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj4", name: "موهيتو فراولة", price: 74, image: "", ingredients: "نكهة فراولة، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj4_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj5", name: "موهيتو بلوبيري", price: 74, image: "", ingredients: "نكهة بلوبيري، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj5_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj6", name: "موهيتو أناناس", price: 74, image: "", ingredients: "نكهة أناناس، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj6_boba", label: "بوبا", price: 15 }] },
+                    { id: "mj7", name: "موهيتو باشن فروت", price: 74, image: "", ingredients: "نكهة باشن فروت، نعناع، ليمون، صودا وثلج.", addons: [{ id: "mj7_boba", label: "بوبا", price: 15 }] }
+                ]
+            },
+            {
+                id: "smoothie_iced",
+                title: "🧊 سموذي وآيس كوفي",
+                items: [
+                    { id: "sm1", name: "سموذي ليمون", price: 80, image: "", ingredients: "سموذي ليمون مثلج بقوام ناعم." },
+                    { id: "sm2", name: "سموذي ليمون نعناع", price: 85, image: "", ingredients: "سموذي ليمون مع نعناع وثلج مجروش." },
+                    { id: "sm3", name: "سموذي بلوبيري", price: 85, image: "", ingredients: "سموذي بلوبيري مثلج ومنعش." },
+                    { id: "sm4", name: "سموذي خوخ", price: 85, image: "", ingredients: "سموذي خوخ مثلج بقوام كريمي." },
+                    { id: "sm5", name: "سموذي مانجو أناناس", price: 85, image: "", ingredients: "مزيج مانجو وأناناس مثلج استوائي." },
+                    { id: "sm6", name: "سموذي كيوي", price: 85, image: "", ingredients: "سموذي كيوي مثلج ومنعش." },
+                    { id: "sm7", name: "سموذي فراولة", price: 85, image: "", ingredients: "سموذي فراولة مثلج بكريمة ناعمة." },
+                    { id: "sm8", name: "سموذي بطيخ", price: 85, image: "", ingredients: "سموذي بطيخ مثلج ومنعش للصيف." },
+                    { id: "sm9", name: "سموذي كنتالوب", price: 85, image: "", ingredients: "سموذي كنتالوب مثلج بقوام ناعم." },
+                    { id: "ic1", name: "آيس أمريكانو", price: 75, image: "", ingredients: "إسبريسو بارد مع ماء مثلج وثلج." },
+                    { id: "ic2", name: "آيس لاتيه", price: 75, image: "", ingredients: "إسبريسو مع حليب بارد وثلج." },
+                    { id: "ic3", name: "آيس وايت موكا", price: 80, image: "", ingredients: "إسبريسو، حليب بارد، شوكولاتة بيضاء وثلج." },
+                    { id: "ic4", name: "آيس كراميل ميكاتو", price: 80, image: "", ingredients: "إسبريسو، حليب بارد، صوص كراميل وثلج." },
+                    { id: "ic5", name: "آيس موكا", price: 80, image: "", ingredients: "إسبريسو، حليب بارد، صوص شوكولاتة وثلج." },
+                    { id: "ic6", name: "آيس سبانش لاتيه", price: 95, image: "", ingredients: "إسبريسو، حليب مكثف محلى، حليب بارد وثلج." },
+                    { id: "ic7", name: "فرابيه كلاسيك", price: 85, image: "", ingredients: "قهوة مثلجة مخفوقة بقوام رغوي بارد." },
+                    { id: "ic8", name: "فرابيه وايت موكا", price: 95, image: "", ingredients: "فرابيه قهوة مع شوكولاتة بيضاء وثلج." },
+                    {
+                        id: "ic9",
+                        name: "فرابتشينو كلاسيك",
+                        price: 85,
+                        image: "",
+                        ingredients: "قهوة وحليب وثلج مخلوطة بقوام مثلج ناعم.",
+                        addons: [
+                            { id: "ic9_add_caramel", label: "كراميل", price: 95 },
+                            { id: "ic9_add_chocolate", label: "شوكليت", price: 95 }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: "milkshake",
+                title: "🥤 ميلك تشيك",
+                items: [
+                    { id: "ms1", name: "ميلك شيك مانجو", price: 95, image: "", ingredients: "آيس كريم وحليب مع نكهة مانجو غنية." },
+                    { id: "ms2", name: "ميلك شيك فانيليا", price: 95, image: "", ingredients: "آيس كريم فانيليا وحليب بارد بقوام كريمي." },
+                    { id: "ms3", name: "ميلك شيك فراولة", price: 95, image: "", ingredients: "آيس كريم وحليب مع فراولة غنية." },
+                    { id: "ms4", name: "ميلك شيك بلوبيري", price: 95, image: "", ingredients: "آيس كريم وحليب مع بلوبيري لذيذ." },
+                    { id: "ms5", name: "ميلك شيك لوتس", price: 95, image: "", ingredients: "آيس كريم وحليب مع بسكويت وصوص اللوتس." },
+                    { id: "ms6", name: "ميلك شيك شوكليت", price: 95, image: "", ingredients: "آيس كريم وحليب مع صوص شوكولاتة غني." },
+                    { id: "ms7", name: "ميلك شيك كراميل", price: 95, image: "", ingredients: "آيس كريم وحليب مع صوص كراميل." },
+                    { id: "ms8", name: "ميلك شيك أوريو", price: 95, image: "", ingredients: "آيس كريم وحليب مع قطع بسكويت أوريو." },
+                    { id: "ms9", name: "ميلك شيك نوتيلا", price: 95, image: "", ingredients: "آيس كريم وحليب مع كريمة نوتيلا." },
+                    { id: "ms10", name: "ميلك شيك نوتيلا كاجو", price: 120, image: "", ingredients: "نوتيلا وحليب وآيس كريم مع كاجو محمص." },
+                    { id: "ms11", name: "ميلك شيك بيستاشيو", price: 120, image: "", ingredients: "آيس كريم وحليب مع كريمة بيستاشيو فاخرة." },
+                    { id: "ms12", name: "ميلك شيك سنيكرز", price: 120, image: "", ingredients: "آيس كريم وحليب مع شوكولاتة سنيكرز وكراميل وفول سوداني." },
+                    { id: "ms13", name: "ميلك شيك كيت كات", price: 120, image: "", ingredients: "آيس كريم وحليب مع أصابع شوكولاتة كيت كات." }
+                ]
+            },
+            {
+                id: "desserts",
+                title: "🍰 الديزرت",
+                items: [
+                    { id: "ds1", name: "مافن", price: 70, image: "", ingredients: "كيك مافن طازج وهش." },
+                    { id: "ds2", name: "دونات نوتيلا", price: 60, image: "", ingredients: "دونات طرية مغطاة بكريمة نوتيلا." },
+                    { id: "ds3", name: "دونات بيستاشيو", price: 75, image: "", ingredients: "دونات طرية مغطاة بكريمة بيستاشيو." },
+                    { id: "ds4", name: "دونات لوتس", price: 70, image: "", ingredients: "دونات طرية مغطاة بصوص اللوتس." },
+                    { id: "ds5", name: "سينابون", price: 70, image: "", ingredients: "لفائف سينابون بالقرفة مع صوص سكر كريمي." },
+                    { id: "ds6", name: "كوكيز", price: 65, image: "", ingredients: "كوكيز مخبوزة طازجة بحبيبات الشوكولاتة." },
+                    { id: "ds7", name: "إكلير", price: 55, image: "", ingredients: "إكلير محشو كريمة خفيفة ومغطى بالشوكولاتة." },
+                    { id: "ds8", name: "تيراميسو", price: 95, image: "", ingredients: "طبقات بسكويت بالقهوة مع كريمة ماسكاربوني وكاكاو." },
+                    { id: "ds9", name: "كبات مانجو", price: 95, image: "", ingredients: "كيك وكريمة مع طبقة مانجو غنية." },
+                    { id: "ds10", name: "كبات بلوبيري", price: 95, image: "", ingredients: "كيك وكريمة مع طبقة بلوبيري لذيذة." },
+                    { id: "ds11", name: "تشيز كيك ميني مانجو", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص مانجو." },
+                    { id: "ds12", name: "تشيز كيك ميني شوكولاتة", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع شوكولاتة." },
+                    { id: "ds13", name: "تشيز كيك ميني بلوبيري", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص بلوبيري." },
+                    { id: "ds14", name: "تشيز كيك ميني لوتس", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص لوتس." },
+                    { id: "ds15", name: "تشيز كيك ميني كراميل", price: 70, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص كراميل." },
+                    { id: "ds16", name: "تشيز كيك ميني بيستاشيو", price: 85, image: "", ingredients: "ميني تشيز كيك كريمي مع صوص بيستاشيو." },
+                    { id: "ds17", name: "مولتن كيك شوكولاتة", price: 95, image: "", ingredients: "كيك شوكولاتة دافئ بقلب سائل غني." },
+                    { id: "ds18", name: "مولتن كيك نوتيلا", price: 95, image: "", ingredients: "مولتن كيك دافئ محشو نوتيلا." },
+                    { id: "ds19", name: "مولتن كيك لوتس", price: 95, image: "", ingredients: "مولتن كيك دافئ محشو لوتس." },
+                    { id: "ds20", name: "مولتن كيك بيستاشيو", price: 110, image: "", ingredients: "مولتن كيك دافئ محشو بيستاشيو." },
+                    { id: "ds21", name: "كرواسون نوتيلا", price: 80, image: "", ingredients: "كرواسون مورق دافئ مع نوتيلا." },
+                    { id: "ds22", name: "كرواسون لوتس", price: 80, image: "", ingredients: "كرواسون مورق دافئ مع لوتس." },
+                    { id: "ds23", name: "كرواسون بيستاشيو", price: 80, image: "", ingredients: "كرواسون مورق دافئ مع بيستاشيو." },
+                    { id: "ds24", name: "وافل شوكولاتة", price: 80, image: "", ingredients: "وافل مقرمش من الخارج وطري من الداخل مع شوكولاتة." },
+                    { id: "ds25", name: "وافل لوتس", price: 80, image: "", ingredients: "وافل طازج مع صوص وبسكويت اللوتس." },
+                    { id: "ds26", name: "وافل نوتيلا", price: 80, image: "", ingredients: "وافل طازج مع كريمة نوتيلا." },
+                    { id: "ds27", name: "وافل بيستاشيو", price: 95, image: "", ingredients: "وافل طازج مع كريمة بيستاشيو." }
+                ]
+            }
+        ];
+
+        let MENU_DATA = JSON.parse(JSON.stringify(DEFAULT_MENU_DATA));
+
+        const MEDIA_JSON_URL = "menu-media.json";
+        const LOCAL_MEDIA_OVERRIDE_KEY = "flower_cafe_custom_media_v1";
+        const LOCAL_MENU_KEY = "flower_cafe_live_menu_v1";
+
+        function applyCustomMediaMap(mediaMap) {
+            if (!mediaMap || typeof mediaMap !== "object") return;
+            for (const cat of MENU_DATA) {
+                for (const item of cat.items) {
+                    const entry = mediaMap[item.id];
+                    if (entry && typeof entry === "object") {
+                        if (typeof entry.image === "string" && entry.image.trim()) {
+                            item.image = entry.image.trim();
+                        }
+                        if (typeof entry.ingredients === "string" && entry.ingredients.trim()) {
+                            item.ingredients = entry.ingredients.trim();
+                        }
+                    }
+                }
+            }
+        }
+
+        function sanitizeLiveMenuCategories(rawCategories) {
+            if (!Array.isArray(rawCategories) || rawCategories.length === 0) return null;
+            return rawCategories
+                .filter((cat) => cat && cat.id && cat.title && Array.isArray(cat.items))
+                .map((cat) => ({
+                    id: String(cat.id),
+                    title: String(cat.title),
+                    items: cat.items
+                        .filter((it) => it && it.id && it.name && !it.hidden)
+                        .map((it) => ({
+                            id: String(it.id),
+                            name: String(it.name),
+                            price: Number(it.price) || 0,
+                            image: typeof it.image === "string" ? it.image : "",
+                            ingredients: typeof it.ingredients === "string" ? it.ingredients : "تحضير طازج يومياً على أصوله في Flower Café.",
+                            addons: Array.isArray(it.addons) ? it.addons : undefined
+                        }))
+                }))
+                .filter((cat) => cat.items.length > 0);
+        }
+
+        function applyLiveMenuData(rawCategories) {
+            const cleaned = sanitizeLiveMenuCategories(rawCategories);
+            if (cleaned && cleaned.length > 0) {
+                MENU_DATA = cleaned;
+                if (!MENU_DATA.some((c) => c.id === activeCategoryId)) {
+                    activeCategoryId = MENU_DATA[0].id;
+                }
+                renderCategoryTabs();
+                renderMenuItems();
+            }
+        }
+
+        async function loadExternalMenuMedia() {
+            try {
+                const savedLiveMenu = localStorage.getItem(LOCAL_MENU_KEY);
+                if (savedLiveMenu) {
+                    applyLiveMenuData(JSON.parse(savedLiveMenu));
+                }
+            } catch {}
+
+            try {
+                const localSaved = localStorage.getItem(LOCAL_MEDIA_OVERRIDE_KEY);
+                if (localSaved) applyCustomMediaMap(JSON.parse(localSaved));
+            } catch {}
+
+            if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+                try {
+                    const res = await fetch(`${MEDIA_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+                    if (res.ok) applyCustomMediaMap(await res.json());
+                } catch {}
+            }
+
+            renderCategoryTabs();
+            renderMenuItems();
+        }
+
+        const SESSION_KEYS = {
+            tableNum: "flower_cafe_active_table",
+            endedSessionToken: "flower_cafe_ended_session_token"
+        };
+
+        const LOCAL_DB_KEYS = {
+            tables: "flower_cafe_db_tables_v1",
+            alerts: "flower_cafe_db_alerts_v1",
+            orderSeq: "flower_cafe_order_seq_v1",
+            pickupCalls: "flower_cafe_pickup_calls_v1"
+        };
+
+        const COOLDOWN_STORAGE_PREFIX = "flower_cafe_waiter_cooldown_ts_table_";
+
+        let currentTable = "1";
+        let sessionEndedByClose = false;
+        let activeCategoryId = DEFAULT_MENU_DATA[0].id;
+        let cart = {};
+        let activeDetailItem = null;
+        let selectedQuickNotes = [];
+        let selectedFeedbackType = "رأي";
+        let seenPickupCallId = "";
+
+        let liveTablesMap = {};
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let useFirestore = false;
+        const appId = typeof __app_id !== "undefined" ? __app_id : "flower-cafe-default";
+        const broadcastChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("flower_cafe_sync") : null;
+
+        function bootCustomerPage() {
+            const numDisplay = document.getElementById("instapayNumberDisplay");
+            if (numDisplay) numDisplay.textContent = CAFE_CONFIG.instapayNumber;
+
+            initTableSessionFromUrl();
+            renderCategoryTabs();
+            renderMenuItems();
+            loadLocalStateAndRender();
+            loadExternalMenuMedia();
+            initRealtimeSync();
+        }
+
+        if (document.readyState === "loading") {
+            window.addEventListener("DOMContentLoaded", bootCustomerPage, { once: true });
+        } else {
+            bootCustomerPage();
+        }
+
+        function isValidLocationId(locId) {
+            return TABLE_LOCATIONS.includes(String(locId || "").trim().toLowerCase());
+        }
+
+        function formatLocationLabel(locId) {
+            return String(locId).toLowerCase() === "bar" ? "البار" : `طاولة ${locId}`;
+        }
+
+        function isSessionLocked() {
+            return sessionEndedByClose;
+        }
+
+        function initTableSessionFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const tableFromUrl = urlParams.get("table");
+
+            if (tableFromUrl && isValidLocationId(tableFromUrl)) {
+                currentTable = String(tableFromUrl).toLowerCase();
+                sessionStorage.setItem(SESSION_KEYS.tableNum, currentTable);
+                sessionStorage.removeItem(SESSION_KEYS.endedSessionToken);
+                sessionEndedByClose = false;
+
+                if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+                    const cleanUrl = window.location.pathname + window.location.hash;
+                    window.history.replaceState({}, document.title, cleanUrl);
+                }
+            } else {
+                const savedTable = sessionStorage.getItem(SESSION_KEYS.tableNum);
+                if (savedTable && isValidLocationId(savedTable)) {
+                    currentTable = String(savedTable).toLowerCase();
+                } else {
+                    currentTable = "1";
+                    sessionStorage.setItem(SESSION_KEYS.tableNum, currentTable);
+                }
+            }
+
+            updateTableHeaderUI();
+        }
+
+        function updateTableHeaderUI() {
+            const badgeEl = document.getElementById("headerLocationBadge");
+            if (badgeEl) {
+                badgeEl.innerHTML = currentTable === "bar"
+                    ? `<span class="w-1.5 h-1.5 rounded-full bg-[#e68aa6]"></span><span>🍸</span><span id="headerTableNum">البار</span>`
+                    : `<span class="w-1.5 h-1.5 rounded-full bg-[#e68aa6]"></span><span>طاولة</span><span id="headerTableNum">${currentTable}</span>`;
+            }
+
+            const locLabel = formatLocationLabel(currentTable);
+            const checkTitleEl = document.getElementById("checkCardTitle");
+            if (checkTitleEl) checkTitleEl.textContent = `شيك ${locLabel} المفتوح`;
+
+            const menuSubEl = document.getElementById("menuTargetLocationSub");
+            if (menuSubEl) menuSubEl.textContent = `الطلب لـ ${locLabel}`;
+        }
+
+        function handlePickupCallState(callsMap) {
+            if (isSessionLocked()) {
+                document.getElementById("pickupCallBanner")?.classList.add("hidden");
+                return;
+            }
+            const bannerEl = document.getElementById("pickupCallBanner");
+            const titleEl = document.getElementById("pickupCallTitle");
+            const detailsEl = document.getElementById("pickupCallDetails");
+            if (!bannerEl) return;
+
+            const callObj = callsMap && callsMap[currentTable];
+            if (callObj && callObj.active && callObj.id) {
+                titleEl.textContent = callObj.title || `أوردركم جاهز، تفضلوا بالاستلام 🌸`;
+                detailsEl.textContent = callObj.details || `يرجى التوجه لاستلام طلبكم الآن (${formatLocationLabel(currentTable)}).`;
+                bannerEl.classList.remove("hidden");
+
+                if (seenPickupCallId !== callObj.id) {
+                    seenPickupCallId = callObj.id;
+                    playCustomerPickupSound();
+                    showToast("🔔 أوردركم جاهز للاستلام!");
+                }
+            } else {
+                bannerEl.classList.add("hidden");
+            }
+        }
+
+        window.dismissPickupCall = async function () {
+            document.getElementById("pickupCallBanner")?.classList.add("hidden");
+            try {
+                const callsMap = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.pickupCalls) || "{}");
+                if (callsMap[currentTable]) {
+                    callsMap[currentTable].active = false;
+                    localStorage.setItem(LOCAL_DB_KEYS.pickupCalls, JSON.stringify(callsMap));
+                    if (broadcastChannel) broadcastChannel.postMessage({ type: "pickup_calls_updated" });
+                }
+            } catch {}
+
+            if (useFirestore && currentUser) {
+                const callRef = doc(db, "artifacts", appId, "public", "data", "cafe_pickup_calls", String(currentTable));
+                await setDoc(callRef, { active: false, dismissedAt: Date.now() }, { merge: true });
+            }
+        };
+
+        function checkIfTableWasClosedByCashier() {
+            const tableState = liveTablesMap[currentTable];
+            const prevEnded = sessionStorage.getItem(SESSION_KEYS.endedSessionToken) || "";
+            if (tableState && tableState.status === "closed" && tableState.closedAt) {
+                if (String(tableState.closedAt) !== prevEnded) {
+                    sessionStorage.setItem(SESSION_KEYS.endedSessionToken, String(tableState.closedAt));
+                    sessionEndedByClose = true;
+                    cart = {};
+                    updateCartSummaryUI();
+                    renderMenuItems();
+                    window.closeMenuModal();
+                    document.getElementById("pickupCallBanner")?.classList.add("hidden");
+                }
+            } else if (tableState && tableState.status === "open") {
+                if (!prevEnded) sessionEndedByClose = false;
+            }
+        }
+
+        async function initRealtimeSync() {
+            try {
+                if (typeof __firebase_config !== "undefined" && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+                    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    currentUser = auth.currentUser;
+                    if (currentUser) {
+                        useFirestore = true;
+                        subscribeFirestoreData();
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.warn("تشغيل وضع المزامنة المحلية:", err);
+            }
+
+            useFirestore = false;
+            loadLocalStateAndRender();
+
+            window.addEventListener("storage", (e) => {
+                if (e.key === LOCAL_DB_KEYS.tables || e.key === LOCAL_DB_KEYS.pickupCalls) {
+                    loadLocalStateAndRender();
+                } else if (e.key === LOCAL_MENU_KEY && e.newValue) {
+                    try { applyLiveMenuData(JSON.parse(e.newValue)); } catch {}
+                }
+            });
+
+            if (broadcastChannel) {
+                broadcastChannel.onmessage = (ev) => {
+                    if (ev.data && ev.data.type === "menu_updated" && Array.isArray(ev.data.categories)) {
+                        applyLiveMenuData(ev.data.categories);
+                    } else {
+                        loadLocalStateAndRender();
+                    }
+                };
+            }
+        }
+
+        function subscribeFirestoreData() {
+            if (!useFirestore || !currentUser) return;
+
+            onSnapshot(collection(db, "artifacts", appId, "public", "data", "cafe_tables"), (snapshot) => {
+                const updatedMap = {};
+                snapshot.forEach((docSnap) => { updatedMap[docSnap.id] = docSnap.data(); });
+                liveTablesMap = updatedMap;
+                checkIfTableWasClosedByCashier();
+                renderCustomerCheckCard();
+            });
+
+            onSnapshot(collection(db, "artifacts", appId, "public", "data", "cafe_pickup_calls"), (snapshot) => {
+                const callsMap = {};
+                snapshot.forEach((docSnap) => { callsMap[docSnap.id] = docSnap.data(); });
+                handlePickupCallState(callsMap);
+            });
+
+            onSnapshot(doc(db, "artifacts", appId, "public", "data", "cafe_menu", "main_menu"), (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (Array.isArray(data.categories)) {
+                        localStorage.setItem(LOCAL_MENU_KEY, JSON.stringify(data.categories));
+                        applyLiveMenuData(data.categories);
+                    }
+                }
+            });
+        }
+
+        function loadLocalStateAndRender() {
+            try { liveTablesMap = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.tables) || "{}"); } catch { liveTablesMap = {}; }
+            checkIfTableWasClosedByCashier();
+            try {
+                const callsMap = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.pickupCalls) || "{}");
+                handlePickupCallState(callsMap);
+            } catch {}
+            renderCustomerCheckCard();
+        }
+
+        async function saveTableDocument(tableId, tableData) {
+            liveTablesMap[tableId] = tableData;
+            if (useFirestore && currentUser) {
+                await setDoc(doc(db, "artifacts", appId, "public", "data", "cafe_tables", String(tableId)), tableData);
+            } else {
+                localStorage.setItem(LOCAL_DB_KEYS.tables, JSON.stringify(liveTablesMap));
+                if (broadcastChannel) broadcastChannel.postMessage({ type: "tables_updated" });
+                renderCustomerCheckCard();
+            }
+        }
+
+        async function pushStaffAlert(alertObj) {
+            const alertId = "ALT-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
+            const fullAlert = {
+                id: alertId,
+                table: String(currentTable),
+                timestamp: Date.now(),
+                resolved: false,
+                ...alertObj
+            };
+
+            if (useFirestore && currentUser) {
+                await setDoc(doc(db, "artifacts", appId, "public", "data", "cafe_alerts", alertId), fullAlert);
+            } else {
+                const current = JSON.parse(localStorage.getItem(LOCAL_DB_KEYS.alerts) || "[]");
+                current.unshift(fullAlert);
+                localStorage.setItem(LOCAL_DB_KEYS.alerts, JSON.stringify(current));
+                if (broadcastChannel) broadcastChannel.postMessage({ type: "alerts_updated" });
+            }
+        }
+
+        function getWaiterCooldownKey(tableNum) {
+            return `${COOLDOWN_STORAGE_PREFIX}${String(tableNum)}`;
+        }
+
+        window.callWaiter = async function () {
+            if (isSessionLocked()) return;
+
+            const cooldownKey = getWaiterCooldownKey(currentTable);
+            const lastCallTs = Number(localStorage.getItem(cooldownKey) || sessionStorage.getItem(cooldownKey) || "0");
+            const elapsedMs = Date.now() - lastCallTs;
+
+            if (lastCallTs > 0 && elapsedMs < CAFE_CONFIG.waiterCooldownMs) {
+                const remainingSec = Math.ceil((CAFE_CONFIG.waiterCooldownMs - elapsedMs) / 1000);
+                const mins = Math.floor(remainingSec / 60);
+                const secs = remainingSec % 60;
+                const timeLeftText = mins > 0 ? `${mins} د و ${secs} ث` : `${secs} ثانية`;
+                showToast(`تم إرسال ندائك بالفعل 🌸 يمكنك إعادة الطلب بعد ${timeLeftText}`);
+                return;
+            }
+
+            const nowTs = Date.now();
+            localStorage.setItem(cooldownKey, String(nowTs));
+            sessionStorage.setItem(cooldownKey, String(nowTs));
+
+            const locLabel = formatLocationLabel(currentTable);
+            await pushStaffAlert({
+                type: "WAITER_CALL",
+                title: `نداء ويتر — ${locLabel}`,
+                details: "الضيف يطلب حضور الويتر للمساعدة أو الاستفسار 🔔"
+            });
+            showToast(`تم إرسال ندائك للويتر (${locLabel}) 🔔`);
+        };
+
+        window.openSongModal = function () {
+            if (isSessionLocked()) return;
+            const titleEl = document.getElementById("songTitleInput");
+            const noteEl = document.getElementById("songNoteInput");
+            const errEl = document.getElementById("songErrorMsg");
+            if (titleEl) titleEl.value = "";
+            if (noteEl) noteEl.value = "";
+            if (errEl) errEl.classList.add("hidden");
+            document.getElementById("songModal")?.classList.remove("hidden");
+        };
+
+        window.closeSongModal = function () {
+            document.getElementById("songModal")?.classList.add("hidden");
+        };
+
+        window.fillSongMood = function (moodText) {
+            const titleEl = document.getElementById("songTitleInput");
+            if (titleEl) {
+                titleEl.value = moodText;
+                titleEl.focus();
+            }
+            document.getElementById("songErrorMsg")?.classList.add("hidden");
+        };
+
+        window.submitSongRequest = async function () {
+            if (isSessionLocked()) return;
+            const songTitle = (document.getElementById("songTitleInput")?.value || "").trim();
+            const songNote = (document.getElementById("songNoteInput")?.value || "").trim();
+
+            if (!songTitle) {
+                document.getElementById("songErrorMsg")?.classList.remove("hidden");
+                return;
+            }
+
+            const locLabel = formatLocationLabel(currentTable);
+            const detailsText = songNote ? `الأغنية: ${songTitle} — ملاحظة: ${songNote}` : `الأغنية المطلوبة: ${songTitle}`;
+
+            await pushStaffAlert({
+                type: "SONG_REQUEST",
+                title: `طلب أغنية 🎵 — ${locLabel}`,
+                details: detailsText
+            });
+
+            window.closeSongModal();
+            showToast(`تم إرسال طلب الأغنية («${songTitle}») 🎵`);
+        };
+
+        window.openFeedbackModal = function () {
+            if (isSessionLocked()) return;
+            selectedFeedbackType = "رأي";
+            ["رأي", "ملاحظة", "شكوى"].forEach((t) => {
+                const btn = document.getElementById(`fbTypeBtn_${t}`);
+                if (!btn) return;
+                if (t === "رأي") {
+                    btn.className = "py-1.5 px-2 rounded-xl text-[10px] font-extrabold transition-all bg-[#e68aa6] text-[#220c16]";
+                } else {
+                    btn.className = "py-1.5 px-2 rounded-xl text-[10px] font-extrabold transition-all bg-[#381524] text-[#f4c4d2] border border-[#e68aa6]/30";
+                }
+            });
+            const textEl = document.getElementById("feedbackTextInput");
+            if (textEl) textEl.value = "";
+            document.getElementById("feedbackErrorMsg")?.classList.add("hidden");
+            document.getElementById("feedbackModal")?.classList.remove("hidden");
+        };
+
+        window.closeFeedbackModal = function () {
+            document.getElementById("feedbackModal")?.classList.add("hidden");
+        };
+
+        window.selectFeedbackType = function (typeName) {
+            selectedFeedbackType = typeName;
+            ["رأي", "ملاحظة", "شكوى"].forEach((t) => {
+                const btn = document.getElementById(`fbTypeBtn_${t}`);
+                if (!btn) return;
+                if (t === typeName) {
+                    btn.className = "py-1.5 px-2 rounded-xl text-[10px] font-extrabold transition-all bg-[#e68aa6] text-[#220c16]";
+                } else {
+                    btn.className = "py-1.5 px-2 rounded-xl text-[10px] font-extrabold transition-all bg-[#381524] text-[#f4c4d2] border border-[#e68aa6]/30";
+                }
+            });
+        };
+
+        window.submitFeedbackRequest = async function () {
+            if (isSessionLocked()) return;
+            const feedbackText = (document.getElementById("feedbackTextInput")?.value || "").trim();
+            if (!feedbackText) {
+                document.getElementById("feedbackErrorMsg")?.classList.remove("hidden");
+                return;
+            }
+
+            const locLabel = formatLocationLabel(currentTable);
+            await pushStaffAlert({
+                type: "FEEDBACK_REQUEST",
+                title: `${selectedFeedbackType} 💬 — ${locLabel}`,
+                details: feedbackText
+            });
+
+            window.closeFeedbackModal();
+            showToast("تم إرسال رسالتك بنجاح، شكراً لمشاركتنا 💬");
+        };
+
+        function findMenuItemById(itemId) {
+            for (const cat of MENU_DATA) {
+                const found = cat.items.find((it) => it.id === itemId);
+                if (found) return { item: found, category: cat };
+            }
+            return null;
+        }
+
+        function getCategoryEmoji(categoryId) {
+            const emojiMap = {
+                hot_drinks: "☕",
+                fridge_soft: "🥤",
+                juice_mojito: "🍹",
+                smoothie_iced: "🧊",
+                milkshake: "🥤",
+                desserts: "🍰"
+            };
+            return emojiMap[categoryId] || "🌸";
+        }
+
+        window.openItemDetailModal = function (itemId) {
+            if (isSessionLocked()) return;
+            const foundObj = findMenuItemById(itemId);
+            if (!foundObj) return;
+
+            const { item, category } = foundObj;
+            activeDetailItem = item;
+            selectedQuickNotes = [];
+
+            document.getElementById("detailModalTitle").textContent = item.name;
+            document.getElementById("detailModalPrice").textContent = `${item.price} EGP`;
+            document.getElementById("detailFallbackEmoji").textContent = getCategoryEmoji(category.id);
+            document.getElementById("detailModalIngredients").textContent =
+                item.ingredients && item.ingredients.trim()
+                    ? item.ingredients.trim()
+                    : "تحضير طازج يومياً على أصوله في Flower Café.";
+
+            const imgEl = document.getElementById("detailModalImg");
+            const placeholderEl = document.getElementById("detailModalPlaceholder");
+            const imgSrc = (item.image || "").trim();
+
+            if (imgSrc) {
+                imgEl.src = imgSrc;
+                imgEl.alt = item.name;
+                imgEl.classList.remove("hidden");
+                placeholderEl.classList.add("hidden");
+                imgEl.onerror = () => {
+                    imgEl.classList.add("hidden");
+                    placeholderEl.classList.remove("hidden");
+                };
+            } else {
+                imgEl.removeAttribute("src");
+                imgEl.classList.add("hidden");
+                placeholderEl.classList.remove("hidden");
+            }
+
+            const hasAddons = Array.isArray(item.addons) && item.addons.length > 0;
+            const quickNotesBox = document.getElementById("detailQuickNotesBox");
+            if (hasAddons) {
+                quickNotesBox.classList.remove("hidden");
+                document.querySelectorAll(".quick-note-btn").forEach((btn) => {
+                    btn.classList.remove("bg-[#e5be7b]", "text-[#220c16]", "border-[#e5be7b]");
+                    btn.classList.add("bg-[#381524]", "text-[#fdf5f8]", "border-[#e68aa6]/30");
+                });
+            } else {
+                quickNotesBox.classList.add("hidden");
+            }
+
+            document.getElementById("itemDetailModal")?.classList.remove("hidden");
+        };
+
+        window.closeItemDetailModal = function () {
+            activeDetailItem = null;
+            selectedQuickNotes = [];
+            document.getElementById("itemDetailModal")?.classList.add("hidden");
+        };
+
+        window.toggleQuickNote = function (btnEl) {
+            const noteText = btnEl.dataset.note;
+            if (!noteText) return;
+
+            const idx = selectedQuickNotes.indexOf(noteText);
+            if (idx > -1) {
+                selectedQuickNotes.splice(idx, 1);
+                btnEl.classList.remove("bg-[#e5be7b]", "text-[#220c16]", "border-[#e5be7b]");
+                btnEl.classList.add("bg-[#381524]", "text-[#fdf5f8]", "border-[#e68aa6]/30");
+            } else {
+                selectedQuickNotes.push(noteText);
+                btnEl.classList.remove("bg-[#381524]", "text-[#fdf5f8]", "border-[#e68aa6]/30");
+                btnEl.classList.add("bg-[#e5be7b]", "text-[#220c16]", "border-[#e5be7b]");
+            }
+        };
+
+        window.addCurrentDetailItemToCart = function () {
+            if (isSessionLocked() || !activeDetailItem) return;
+
+            const hasAddons = Array.isArray(activeDetailItem.addons) && activeDetailItem.addons.length > 0;
+            const notesSuffix = hasAddons && selectedQuickNotes.length > 0
+                ? ` (${selectedQuickNotes.join("، ")})`
+                : "";
+
+            const cartKey = `${activeDetailItem.id}${notesSuffix}`;
+            const displayName = `${activeDetailItem.name}${notesSuffix}`;
+
+            customEntriesMap[cartKey] = {
+                id: cartKey,
+                name: displayName,
+                price: activeDetailItem.price
+            };
+
+            cart[cartKey] = (cart[cartKey] || 0) + 1;
+            renderMenuItems();
+            updateCartSummaryUI();
+
+            const toastName = displayName;
+            window.closeItemDetailModal();
+            showToast(`تمت إضافة ${toastName} إلى الطلب ✦`);
+        };
+
+        window.openMenuModal = function () {
+            if (isSessionLocked()) return;
+            updateTableHeaderUI();
+            renderCategoryTabs();
+            renderMenuItems();
+            updateCartSummaryUI();
+            document.getElementById("menuModal").classList.remove("hidden");
+        };
+
+        window.closeMenuModal = function () {
+            document.getElementById("menuModal")?.classList.add("hidden");
+        };
+
+        function renderCategoryTabs() {
+            const tabsEl = document.getElementById("categoryTabs");
+            if (!tabsEl) return;
+
+            tabsEl.innerHTML = MENU_DATA.map((cat) => {
+                const isActive = cat.id === activeCategoryId;
+                return `
+                    <button type="button" onclick="selectMenuCategory('${cat.id}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all ${
+                            isActive
+                                ? "bg-[#e68aa6] text-[#220c16] shadow-sm"
+                                : "bg-[#381524] text-[#e5b8c8] border border-[#e68aa6]/25"
+                        }">
+                        ${cat.title}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        window.selectMenuCategory = function (categoryId) {
+            activeCategoryId = categoryId;
+            renderCategoryTabs();
+            renderMenuItems();
+        };
+
+        const customEntriesMap = {};
+
+        function findSelectableEntryById(entryId) {
+            if (customEntriesMap[entryId]) return customEntriesMap[entryId];
+            for (const cat of MENU_DATA) {
+                for (const item of cat.items) {
+                    if (item.id === entryId) return { id: item.id, name: item.name, price: item.price };
+                    if (Array.isArray(item.addons)) {
+                        for (const addon of item.addons) {
+                            if (addon.id === entryId) {
+                                return {
+                                    id: addon.id,
+                                    name: `${item.name} — إضافة (${addon.label})`,
+                                    price: addon.price
+                                };
+                            }
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
+        function renderQtyControls(entryId, compact = false) {
+            const qty = cart[entryId] || 0;
+            if (qty > 0) {
+                return `
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="updateCartItemQty('${entryId}', -1)"
+                            class="${compact ? "w-6 h-6 text-xs" : "w-7 h-7 text-sm"} rounded-lg bg-[#4a1d30] text-[#fdf5f8] font-extrabold flex items-center justify-center active:scale-90">
+                            -
+                        </button>
+                        <span class="min-w-[18px] text-center ${compact ? "text-[11px]" : "text-xs"} font-extrabold text-[#e5be7b] font-mono">${qty}</span>
+                        <button type="button" onclick="updateCartItemQty('${entryId}', 1)"
+                            class="${compact ? "w-6 h-6 text-xs" : "w-7 h-7 text-sm"} rounded-lg bg-gradient-to-r from-[#d96b8d] to-[#993252] text-white font-extrabold flex items-center justify-center active:scale-90">
+                            +
+                        </button>
+                    </div>
+                `;
+            }
+
+            return `
+                <button type="button" onclick="updateCartItemQty('${entryId}', 1)"
+                    class="${compact ? "px-2.5 h-6 text-[10px]" : "px-3 h-7 text-xs"} rounded-xl bg-gradient-to-r from-[#d96b8d] to-[#993252] text-white font-bold flex items-center justify-center shrink-0 active:scale-90">
+                    + إضافة
+                </button>
+            `;
+        }
+
+        function renderMenuItems() {
+            const container = document.getElementById("menuItemsContainer");
+            if (!container) return;
+
+            const currentCat = MENU_DATA.find((c) => c.id === activeCategoryId) || MENU_DATA[0];
+            const catEmoji = getCategoryEmoji(currentCat.id);
+
+            container.innerHTML = currentCat.items.map((item) => {
+                const hasAddons = Array.isArray(item.addons) && item.addons.length > 0;
+                const hasImg = typeof item.image === "string" && item.image.trim().length > 0;
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-[#331321] border border-[#e68aa6]/20 space-y-2">
+                        <div class="flex items-center justify-between gap-2.5">
+                            <button type="button" onclick="openItemDetailModal('${item.id}')" title="عرض الصورة والمكونات"
+                                class="item-circle-thumb active:scale-90 transition-transform">
+                                ${
+                                    hasImg
+                                        ? `<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-sm\\'>${catEmoji}</span>'" />`
+                                        : `<span class="text-sm">${catEmoji}</span>`
+                                }
+                            </button>
+
+                            <button type="button" onclick="openItemDetailModal('${item.id}')" class="flex-1 min-w-0 text-right">
+                                <div class="menu-leader-line text-xs font-extrabold text-[#fdf5f8]">
+                                    <span>${item.name}</span>
+                                    <span class="menu-dots"></span>
+                                    <span class="text-[#e5be7b] font-mono shrink-0" dir="ltr">${item.price} EGP</span>
+                                </div>
+                            </button>
+
+                            <div class="shrink-0">
+                                ${renderQtyControls(item.id, false)}
+                            </div>
+                        </div>
+
+                        ${
+                            hasAddons
+                                ? `
+                                    <div class="pt-1.5 border-t border-dashed border-[#e68aa6]/25 space-y-1.5 pr-2">
+                                        ${item.addons.map((addon) => `
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div class="flex-1 min-w-0">
+                                                    <div class="menu-leader-line text-[11px] font-bold text-[#e5b8c8]">
+                                                        <span>إضافة (${addon.label})</span>
+                                                        <span class="menu-dots"></span>
+                                                        <span class="text-[#e5be7b] font-extrabold font-mono shrink-0" dir="ltr">${addon.price} EGP</span>
+                                                    </div>
+                                                </div>
+                                                ${renderQtyControls(addon.id, true)}
+                                            </div>
+                                        `).join("")}
+                                    </div>
+                                `
+                                : ""
+                        }
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.updateCartItemQty = function (itemId, delta) {
+            if (isSessionLocked()) return;
+            const nextQty = (cart[itemId] || 0) + delta;
+            if (nextQty <= 0) delete cart[itemId];
+            else cart[itemId] = nextQty;
+            renderMenuItems();
+            updateCartSummaryUI();
+        };
+
+        function updateCartSummaryUI() {
+            let totalCount = 0;
+            let totalPrice = 0;
+
+            Object.entries(cart).forEach(([itemId, qty]) => {
+                const entry = findSelectableEntryById(itemId);
+                if (entry && qty > 0) {
+                    totalCount += qty;
+                    totalPrice += entry.price * qty;
+                }
+            });
+
+            const countBadge = document.getElementById("cartCountBadge");
+            const totalBadge = document.getElementById("cartTotalBadge");
+            const submitBtn = document.getElementById("submitOrderBtn");
+
+            if (countBadge) countBadge.textContent = String(totalCount);
+            if (totalBadge) totalBadge.textContent = `${totalPrice} EGP`;
+            if (submitBtn) submitBtn.disabled = totalCount === 0 || isSessionLocked();
+        }
+
+        window.submitCartOrder = async function () {
+            if (isSessionLocked()) return;
+            const selectedEntries = Object.entries(cart).filter(([, qty]) => qty > 0);
+            if (selectedEntries.length === 0) return;
+
+            const existingTable = liveTablesMap[currentTable] || {
+                table: String(currentTable),
+                status: "open",
+                items: [],
+                orders: [],
+                total: 0
+            };
+
+            const mergedItemsMap = {};
+            (existingTable.items || []).forEach((it) => {
+                mergedItemsMap[it.id] = { ...it };
+            });
+
+            const orderLines = [];
+            let orderSubtotal = 0;
+
+            selectedEntries.forEach(([itemId, qty]) => {
+                const entry = findSelectableEntryById(itemId);
+                if (!entry) return;
+
+                orderSubtotal += entry.price * qty;
+                orderLines.push(`${qty}× ${entry.name}`);
+
+                if (mergedItemsMap[itemId]) mergedItemsMap[itemId].qty += qty;
+                else mergedItemsMap[itemId] = { id: entry.id, name: entry.name, price: entry.price, qty };
+            });
+
+            const mergedItems = Object.values(mergedItemsMap);
+            const newTotal = mergedItems.reduce((sum, it) => sum + it.price * it.qty, 0);
+
+            const seqNum = Number(localStorage.getItem(LOCAL_DB_KEYS.orderSeq) || "100") + 1;
+            localStorage.setItem(LOCAL_DB_KEYS.orderSeq, String(seqNum));
+            const orderNumber = `#FC-${seqNum}`;
+
+            const updatedOrders = [
+                ...(existingTable.orders || []),
+                { orderNumber, summary: orderLines.join("، "), subtotal: orderSubtotal, createdAt: Date.now() }
+            ];
+
+            await saveTableDocument(currentTable, {
+                table: String(currentTable),
+                status: "open",
+                items: mergedItems,
+                orders: updatedOrders,
+                total: newTotal,
+                updatedAt: Date.now()
+            });
+
+            await pushStaffAlert({
+                type: "NEW_ORDER",
+                orderNumber,
+                title: `أوردر جديد ${orderNumber} — ${formatLocationLabel(currentTable)}`,
+                details: `${orderLines.join("، ")} (${orderSubtotal} EGP)`
+            });
+
+            cart = {};
+            updateCartSummaryUI();
+            renderMenuItems();
+            window.closeMenuModal();
+            showToast(`تم إرسال الأوردر ${orderNumber} وإضافته لشيك ${formatLocationLabel(currentTable)} ✦`);
+        };
+
+        function renderCustomerCheckCard() {
+            const listEl = document.getElementById("checkItemsList");
+            const totalEl = document.getElementById("checkTotalAmount");
+            const badgeEl = document.getElementById("checkStatusBadge");
+            const onlineBadgeEl = document.getElementById("onlinePayAmountBadge");
+            if (!listEl || !totalEl || !badgeEl) return;
+
+            if (isSessionLocked()) {
+                totalEl.textContent = "0 EGP";
+                if (onlineBadgeEl) onlineBadgeEl.textContent = "0 EGP";
+                badgeEl.textContent = "لا توجد طلبات بعد";
+                badgeEl.className = "px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#471b2d] text-[#f4c4d2] border border-[#e68aa6]/30";
+                listEl.innerHTML = `
+                    <div class="py-6 text-center text-xs text-[#e5b8c8]/85 leading-relaxed">
+                        شيك ${formatLocationLabel(currentTable)} فارغ حالياً 🌸
+                    </div>
+                `;
+                return;
+            }
+
+            const tableCheck = liveTablesMap[currentTable];
+            const items = tableCheck && tableCheck.status === "open" && Array.isArray(tableCheck.items)
+                ? tableCheck.items
+                : [];
+            const total = items.reduce((sum, it) => sum + (Number(it.price) || 0) * (Number(it.qty) || 0), 0);
+
+            totalEl.textContent = `${total} EGP`;
+            if (onlineBadgeEl) onlineBadgeEl.textContent = `${total} EGP`;
+
+            if (items.length === 0) {
+                badgeEl.textContent = "لا توجد طلبات بعد";
+                badgeEl.className = "px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#471b2d] text-[#f4c4d2] border border-[#e68aa6]/30";
+                listEl.innerHTML = `
+                    <div class="py-6 text-center text-xs text-[#e5b8c8]/85 leading-relaxed">
+                        شيك ${formatLocationLabel(currentTable)} فارغ حالياً 🌸<br />
+                        اضغطوا على <strong class="text-[#f4c4d2]">«المنيو والطلب»</strong> لاختيار مشروباتكم
+                    </div>
+                `;
+                return;
+            }
+
+            badgeEl.textContent = "شيك مفتوح ✓";
+            badgeEl.className = "px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#1c362c] text-[#b3e8d2] border border-[#569e82]/45";
+
+            listEl.innerHTML = items.map((item) => `
+                <div class="flex items-center justify-between text-xs py-2 px-3 rounded-xl bg-[#220c16]/80 border border-[#e68aa6]/20">
+                    <span class="font-bold text-[#fdf5f8]">${item.qty}× ${item.name}</span>
+                    <span class="font-bold text-[#e5be7b] font-mono" dir="ltr">${item.price * item.qty} EGP</span>
+                </div>
+            `).join("");
+        }
+
+        window.toggleInstaPayVodafoneCard = function () {
+            if (isSessionLocked()) return;
+            const box = document.getElementById("instaPayVodafoneBox");
+            if (box) box.classList.toggle("hidden");
+        };
+
+        window.requestPaperCheck = async function () {
+            if (isSessionLocked()) return;
+            const tableCheck = liveTablesMap[currentTable];
+            const total = tableCheck?.total || 0;
+            const locLabel = formatLocationLabel(currentTable);
+
+            await pushStaffAlert({
+                type: "CHECK_REQUEST",
+                title: `طلب الشيك 🧾 — ${locLabel}`,
+                details: total > 0 ? `إجمالي الحساب المطلوب: ${total} EGP` : "الضيف يطلب الحساب"
+            });
+
+            showToast(`تم إبلاغ الكاشير بتجهيز الشيك لـ ${locLabel} 🧾`);
+        };
+
+        window.copyPaymentNumber = function () {
+            const numberText = CAFE_CONFIG.instapayNumber;
+            const tempInput = document.createElement("input");
+            tempInput.value = numberText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const btn = document.getElementById("copyNumberBtn");
+            btn.innerHTML = `<span>تم النسخ</span><span>✓</span>`;
+            setTimeout(() => {
+                btn.innerHTML = `<span>نسخ الرقم</span><span>📋</span>`;
+            }, 2200);
+
+            showToast(`تم نسخ رقم التحويل: ${numberText} 📋`);
+        };
+
+        window.confirmInstaPayVodafoneTransfer = async function () {
+            if (isSessionLocked()) return;
+            const tableCheck = liveTablesMap[currentTable];
+            const total = tableCheck?.total || 0;
+            const locLabel = formatLocationLabel(currentTable);
+
+            await pushStaffAlert({
+                type: "INSTAPAY_VODAFONE",
+                title: `تحويل InstaPay / فودافون كاش 📱 — ${locLabel}`,
+                details: `الضيف يؤكد التحويل بقيمة ${total} EGP على رقم ${CAFE_CONFIG.instapayNumber}`
+            });
+
+            showToast("تم إبلاغ الكاشير لمراجعة التحويل الإلكتروني ✅");
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const banner = document.getElementById("toastBanner");
+            document.getElementById("toastMessage").textContent = msg;
+            banner.classList.remove("hidden");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add("hidden");
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
